@@ -82,18 +82,29 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 /* ---- 格子 ---- */
 .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.grid{display:grid;grid-template-columns:repeat(var(--cols),var(--cw));gap:calc(var(--cw) * .1) calc(var(--cw) * .08);justify-content:center}
-.cell{position:relative;width:var(--cw);aspect-ratio:1.6;border-radius:calc(var(--cw) * .1);background:#fff;border:calc(var(--cw) * .025 + 2px) solid #3b2f8f;
- display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;padding:0 4%;transition:background .3s,box-shadow .3s}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),var(--cw));gap:calc(var(--cw) * .5 + 16px) calc(var(--cw) * .08);justify-content:center;padding-bottom:calc(var(--cw) * .42 + 12px)}
+.cell{position:relative;width:var(--cw);aspect-ratio:1.25;border-radius:calc(var(--cw) * .1);background:#fff;border:calc(var(--cw) * .025 + 2px) solid #3b2f8f;
+ display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;padding:4% 4% 2%;transition:background .3s,box-shadow .3s}
+.col{display:flex;flex-direction:column;align-items:center;width:100%}
 .cell.now{box-shadow:0 0 0 calc(var(--cw) * .03 + 3px) #b8b0ff}
 .cell.lit{background:radial-gradient(circle,#fff7c2,#ffe066);box-shadow:0 0 calc(var(--cw) * .18) #ffd43b;border-color:var(--gold-dark)}
 .cell.tap{cursor:pointer}
 .cell.bad{animation:shake .35s}
-.slot{width:78%;aspect-ratio:1;border-radius:50%;border:calc(var(--cw) * .018 + 1.5px) dashed #b5b0d9;background:rgba(181,176,217,.12);display:grid;place-items:center}
+.slot{width:74%;aspect-ratio:1;border-radius:50%;border:calc(var(--cw) * .018 + 1.5px) dashed #b5b0d9;background:rgba(181,176,217,.12);display:grid;place-items:center}
 .slot.hint{animation:hint 1s ease-in-out 3}
 @keyframes hint{50%{border-color:var(--accent);background:rgba(91,75,214,.25);transform:scale(1.12)}}
 .slot.filled{border-color:transparent;background:none}
-.badge{position:absolute;right:-.4em;top:-.75em;background:var(--accent);color:#fff;border-radius:999px;font-family:var(--num-font);font-size:calc(var(--cw) * .2 + 6px);line-height:1;padding:.12em .4em;animation:pop .3s ease-out}
+/* ---- 學習提示：號碼和括號 ---- */
+.grid{position:relative}
+.num{font-family:var(--num-font);line-height:1;min-height:calc(var(--cw) * .26);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(var(--cw) * .2)}
+.num.odd{font-size:calc(var(--cw) * .14);color:#868e96}
+.num.even{font-size:calc(var(--cw) * .26);color:#d9480f}
+body.aid-fade .num.odd{opacity:.28}
+body.aid-even .num.odd{visibility:hidden}
+.brace{position:absolute;height:calc(var(--cw) * .12);border:3px solid var(--accent);border-top:none;border-radius:0 0 12px 12px;pointer-events:none;animation:pop .3s ease-out}
+.brace .lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font-weight:900;font-size:calc(var(--cw) * .12 + 8px);color:var(--accent);background:var(--bg);padding:0 8px;border-radius:8px}
+.brace .lab b{font-family:var(--num-font);font-weight:400;font-size:1.45em;color:#d9480f}
+
 
 /* ---- 星星（SVG） ---- */
 .star{width:calc(var(--cw) * .36);aspect-ratio:1;display:block;border:none;padding:0;background:none;touch-action:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25));transition:transform .2s}
@@ -162,6 +173,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
  <h1>兩粒星星住一格</h1>
  <p>每格住兩粒星星。兩個兩個地數：二、四、六……</p>
  <div class="levels"><span>難度</span><div class="seg" data-key="level"><button data-val="10">10 以內</button><button data-val="20">20 以內</button><button data-val="40">40 以內</button></div></div>
+ <div class="levels"><span>號碼提示</span><div class="seg" data-key="aid"><button data-val="all">全部號碼</button><button data-val="fade">單數變淡</button><button data-val="even">只有雙數</button></div></div>
  <div class="modes">
   <button class="mode" data-mode="1"><span class="n">1</span><span class="t">跟住做</span><span class="d">先看示範，再自己把兩粒星星放進一格。</span></button>
   <button class="mode" data-mode="2"><span class="n">2</span><span class="t">幫星星找位置</span><span class="d">有些格已有一粒星星，補一粒湊成一對。</span></button>
@@ -181,6 +193,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <div class="sheet" id="sheet" role="dialog" aria-label="設定">
  <h2>設定</h2>
  <div class="row"><span>難度</span><div class="seg" data-key="level"><button data-val="10">10 以內</button><button data-val="20">20 以內</button><button data-val="40">40 以內</button></div></div>
+ <div class="row"><span>號碼提示</span><div class="seg" data-key="aid"><button data-val="all">全部號碼</button><button data-val="fade">單數變淡</button><button data-val="even">只有雙數</button></div></div>
  <div class="row"><span>停下多久才提示</span><div class="seg" data-key="hintAfter"><button data-val="5">5 秒</button><button data-val="8">8 秒</button><button data-val="0">不提示</button></div></div>
  <div class="row"><span>聲效</span><div class="seg" data-key="sfx"><button data-val="on">開</button><button data-val="off">關</button></div></div>
  <button class="big-btn" id="applyBtn">套用並重新開始</button>
@@ -390,7 +403,38 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:')
 ========================================================= */
 const ROUNDS = 6;
 const STAR_SVG = '<svg viewBox="0 0 100 100"><path d="M50 4l13.6 29.4 32 3.6-23.8 21.8 6.6 31.6L50 74.6 21.6 90.4l6.6-31.6L4.4 37l32-3.6z" fill="#ffc61a" stroke="#c77d00" stroke-width="5" stroke-linejoin="round"/><circle cx="38" cy="42" r="5" fill="#fff8" /></svg>';
-const settings = useSettings('rcgs-twostars', { level:'10', hintAfter:'5', sfx:'on' });
+const settings = useSettings('rcgs-twostars', { level:'10', aid:'all', hintAfter:'5', sfx:'on' });
+/* ---------- 學習提示：每件的號碼、括號「○ 組，一共 ○」 ----------
+  號碼提示三個層次（設定：aid）：
+   all  全部號碼：1、2、3、4……（單數細而淡，雙數大而顯眼）
+   fade 單數變淡：單數幾乎看不見，只讀雙數
+   even 只有雙數
+  累計的數字寫在每格第二件下面（數到這一件是幾多），不寫在格子中間。 */
+function applyAid(){
+ ['all', 'fade', 'even'].forEach(a => document.body.classList.toggle('aid-' + a, settings.aid === a));
+}
+document.querySelectorAll('.seg[data-key="aid"]').forEach(seg => seg.addEventListener('click', () => setTimeout(applyAid)));
+applyAid();
+function setNum(el, n){
+ el.textContent = n; el.className = 'num ' + (n % 2 ? 'odd' : 'even');
+}
+/* 在已數的格子下面畫括號；分行時每行一個括號，最後一個括號寫「○ 組，一共 ○」 */
+function drawBraces(grid, count, unit){
+ grid.querySelectorAll('.brace').forEach(b => b.remove());
+ if (!count) return;
+ const cells = [...grid.querySelectorAll(':scope > .cell')].slice(0, count);
+ const rows = [];
+ cells.forEach(c => { const r = rows.find(x => Math.abs(x.top - c.offsetTop) < 4); r ? r.cells.push(c) : rows.push({ top:c.offsetTop, cells:[c] }); });
+ rows.forEach((r, i) => {
+   const a = r.cells[0], z = r.cells[r.cells.length - 1];
+   const b = document.createElement('div'); b.className = 'brace';
+   b.style.left = a.offsetLeft + 'px'; b.style.width = (z.offsetLeft + z.offsetWidth - a.offsetLeft) + 'px';
+   b.style.top = (a.offsetTop + a.offsetHeight + 6) + 'px';
+   if (i === rows.length - 1) b.innerHTML = `<span class="lab">${count} 組，一共 <b>${count * 2}</b> ${unit}</span>`;
+   grid.appendChild(b);
+ });
+}
+
 Sfx.setEnabled(() => settings.sfx === 'on');
 
 const S = { mode:1, i:0, total:0, pre:0, work:0, cells:[], cur:0, sel:null, busy:true, token:0, idle:0, drag:null, singles:[] };
@@ -416,10 +460,11 @@ function layout(){
  const n = S.cells.length || 1, cols = Math.min(n, 5), rows = Math.ceil(n / 5);
  const st = $('stage').getBoundingClientRect();
  const byW = (st.width - 20) / (cols + (cols - 1) * .08);
- const byH = (st.height - 10) / (rows * (1 / 1.6) + (rows - 1) * .1 + .15);   /* .15：格頂數字標籤的位置 */
+ const byH = (st.height - 10 - rows * 20) / (rows / 1.25 + (rows - 1) * .5 + .45);   /* .5：括號和「○ 組，一共 ○」的位置 */
  const cw = Math.max(70, Math.min(byW, byH, n <= 3 ? 300 : 230));
  document.documentElement.style.setProperty('--cw', cw + 'px');
  $('grid').style.setProperty('--cols', cols);
+ requestAnimationFrame(() => drawBraces($('grid'), S.cells.filter(c => c.el.classList.contains('lit')).length, '粒'));
 }
 window.addEventListener('resize', () => { if (S.cells.length) layout(); });
 
@@ -433,21 +478,25 @@ function buildGrid(){
  const g = $('grid'); g.innerHTML = ''; S.cells = [];
  for (let k = 0; k < S.total; k++){
    const c = document.createElement('div'); c.className = 'cell'; c.dataset.k = k;
-   c.innerHTML = '<div class="slot"></div><div class="slot"></div>';
+   c.innerHTML = '<div class="col"><div class="slot"></div><div class="num"></div></div>'.repeat(2);
    g.appendChild(c); S.cells.push({ el:c, n:0 });
    c.addEventListener('click', () => onCellTap(k));
  }
 }
-function putStar(k, starEl){
+function putStar(k, starEl, showNum = true){
  const cell = S.cells[k], slot = cell.el.querySelectorAll('.slot')[cell.n];
- slot.appendChild(starEl); slot.classList.add('filled'); cell.n++;
+ slot.appendChild(starEl); slot.classList.add('filled');
+ /* 每粒星星下面的號碼：第 k 格第 1 粒是 2k+1，第 2 粒是 2k+2 */
+ if (showNum) setNum(cell.el.querySelectorAll('.num')[cell.n], k * 2 + cell.n + 1);
+ cell.n++;
 }
 function lightUpTo(k){
  S.cells.forEach((c, j) => c.el.classList.toggle('lit', j <= k));
+ drawBraces($('grid'), k + 1, '粒');
 }
-function showTotal(n, prefix = '共有'){
+function showTotal(n, prefix = ''){
  const t = $('total'); t.hidden = false;
- t.innerHTML = `${prefix} <b>${n}</b> 粒`;
+ t.innerHTML = `${prefix}${n / 2} 組，一共 <b>${n}</b> 粒`;
  t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
 }
 function markNow(){
@@ -555,7 +604,6 @@ async function afterPlace(k){
  if (S.cells[k].n === 2){
    lightUpTo(k); const n = (k + 1) * 2;
    showTotal(n); Sfx.play('ding');
-   S.cells[k].el.insertAdjacentHTML('beforeend', `<span class="badge">${n}</span>`);
    await Voice.say([n]); if (tok !== S.token) return;
    S.cur++;
    if (S.cur >= S.cells.length) return roundDone();
@@ -569,8 +617,8 @@ async function pointCell(k){
  if (k !== S.cur){ nudge(S.cur); return; }
  S.busy = true; const tok = S.token;
  lightUpTo(k); const n = (k + 1) * 2;
- showTotal(n, '數到'); Sfx.play('tap');
- S.cells[k].el.insertAdjacentHTML('beforeend', `<span class="badge">${n}</span>`);
+ const nums = S.cells[k].el.querySelectorAll('.num'); setNum(nums[0], n - 1); setNum(nums[1], n);
+ showTotal(n); Sfx.play('tap');
  await Voice.say([n]); if (tok !== S.token) return;
  S.cur++;
  if (S.cur < S.cells.length){ S.busy = false; resetIdle(); return; }
@@ -596,12 +644,12 @@ async function answer(v, b){
  const n = S.total * 2, tok = S.token;
  if (v !== n){
    b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); Sfx.play('wrong');
-   $('sayTxt').textContent = '兩個兩個地數，再想一想。';
+   $('sayTxt').textContent = v === S.total ? `${v} 是組數。看看括號：一共有多少粒？` : '看看最後一粒星星下面的數字。';
    await Voice.say([v, '粒？再數一數']);
    return;
  }
  S.busy = true; b.classList.add('good');
- showTotal(n, '一共有');
+ showTotal(n);
  await Voice.say(['一共有', n, '粒']); if (tok !== S.token) return;
  roundDone();
 }
@@ -635,10 +683,10 @@ function nextRound(){
  buildGrid();
  /* 前面已擺好的格子（較大難度） */
  for (let k = 0; k < S.pre; k++){ putStar(k, makeStar(true)); putStar(k, makeStar(true)); }
- if (S.pre){ lightUpTo(S.pre - 1); showTotal(S.pre * 2, '已有'); }
+ if (S.pre){ lightUpTo(S.pre - 1); showTotal(S.pre * 2, '已有 '); }
  const tray = $('tray'); tray.innerHTML = '';
  if (S.mode === 3){
-   for (let k = 0; k < S.total; k++){ putStar(k, makeStar(true)); putStar(k, makeStar(true)); S.cells[k].el.classList.add('tap'); }
+   for (let k = 0; k < S.total; k++){ putStar(k, makeStar(true), false); putStar(k, makeStar(true), false); S.cells[k].el.classList.add('tap'); }
    tray.hidden = true; S.cur = 0;
  } else {
    let need = 0;
@@ -686,7 +734,6 @@ async function demo(tok){
  }
  hideHand();
  lightUpTo(0); showTotal(2); Sfx.play('ding');
- S.cells[0].el.insertAdjacentHTML('beforeend', '<span class="badge">2</span>');
  await Voice.say([2]); if (tok !== S.token) return;
  await wait(900); if (tok !== S.token) return;
  /* 示範完，讓學生自己放一次 */
