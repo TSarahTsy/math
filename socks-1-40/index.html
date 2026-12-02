@@ -18,22 +18,22 @@
 /* ===== 共用樣式（三個生活應用遊戲相同） ===== */
 @font-face{font-family:"MyNumberFont";src:url("../maths_thin_v2.ttf") format("truetype");font-display:swap}
 :root{
---num-font:"MyNumberFont","Chakra Petch","Noto Sans HK",system-ui,sans-serif;
---ink:#1b2333;--muted:#5d6779;--line:rgba(27,35,51,.14);--panel:#fff;
---mint:#12A574;--red:#D14A4A;--amber:#D48A00;
-box-sizing:border-box;
+ --num-font:"MyNumberFont","Chakra Petch","Noto Sans HK",system-ui,sans-serif;
+ --ink:#1b2333;--muted:#5d6779;--line:rgba(27,35,51,.14);--panel:#fff;
+ --mint:#12A574;--red:#D14A4A;--amber:#D48A00;
+ box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
--webkit-tap-highlight-color:transparent;overflow:hidden}
+ -webkit-tap-highlight-color:transparent;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .app{height:100%;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:10px;
-padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px))}
+ padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px))}
 .topbar{display:flex;align-items:center;gap:10px}
 .back-link{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 14px;border-radius:12px;flex-shrink:0;
-border:1.5px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:16px;font-weight:700;white-space:nowrap}
+ border:1.5px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:16px;font-weight:700;white-space:nowrap}
 .gear{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;flex-shrink:0}
 .track{flex:1;display:flex;gap:5px;justify-content:center;min-width:0}
 .dot{width:20px;height:20px;display:grid;place-items:center;line-height:1}
@@ -42,7 +42,7 @@ border:1.5px solid var(--line);background:var(--panel);color:var(--ink);text-dec
 .dot.done::before{background:var(--accent)}
 .dot.star::before{content:"★";width:auto;height:auto;background:none;color:var(--amber);font-size:19px}
 .screen{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;
-padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+ padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
 .screen[hidden]{display:none}
 .screen .back-link{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:16px}
 .screen h1{margin:0;font-size:clamp(30px,8vw,46px);font-weight:900;letter-spacing:.03em}
@@ -52,7 +52,7 @@ padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area
 .big-btn{min-width:200px;padding:16px 28px;border-radius:999px;border:none;background:var(--accent);color:#fff;font-size:22px;font-weight:900}
 .score{font-family:var(--num-font);font-size:64px;color:var(--amber)}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1.5px solid var(--line);border-radius:22px 22px 0 0;
-padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .25s;max-width:600px;margin:0 auto}
+ padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .25s;max-width:600px;margin:0 auto}
 .sheet.open{transform:none}
 .sheet h2{margin:0 0 10px;font-size:18px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -77,8 +77,9 @@ padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:transla
 .total{align-self:center;font-size:clamp(20px,3.2vmin,34px);font-weight:900;background:#fff;border-radius:999px;padding:4px 22px;border:3px solid var(--accent)}
 .total b{font-family:var(--num-font);font-weight:400;font-size:1.5em;line-height:1;color:var(--accent);vertical-align:-.1em}
 .total[hidden]{visibility:hidden}
-.yard{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--sw) * .5)}
-.line{position:relative;display:flex;gap:calc(var(--sw) * .55);justify-content:center;padding-top:calc(var(--sw) * .18);min-height:calc(var(--sw) * 1.75)}
+.yard{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--sw) * 1.1 + 30px)}
+.sc{display:flex;flex-direction:column;align-items:center}
+.line{position:relative;display:flex;gap:calc(var(--sw) * .55);justify-content:center;padding-top:calc(var(--sw) * .18)}
 .line::before{content:"";position:absolute;left:2%;right:2%;top:calc(var(--sw) * .1);height:4px;border-radius:2px;background:#868e96}
 .pair{position:relative;display:flex;gap:calc(var(--sw) * .06);padding:calc(var(--sw) * .1) calc(var(--sw) * .08);border-radius:14px;border:none;background:transparent;transition:background .3s,box-shadow .3s}
 .pair::before{content:"";position:absolute;left:50%;top:-2px;width:calc(var(--sw) * .16);height:calc(var(--sw) * .3);background:#c08a4a;border-radius:3px;transform:translateX(-50%)}
@@ -86,12 +87,22 @@ padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:transla
 .pair.hint{animation:hintP 1s ease-in-out 3}
 @keyframes hintP{50%{box-shadow:0 0 0 5px var(--accent)}}
 .pair.bad{animation:shake .35s}
-.pair .badge{position:absolute;right:-.5em;top:-.3em;background:var(--accent);color:#fff;border-radius:999px;font-family:var(--num-font);font-size:calc(var(--sw) * .36 + 4px);line-height:1;padding:.12em .4em;animation:pop .3s ease-out;z-index:2}
+/* ---- 學習提示：號碼和括號 ---- */
+.grid{position:relative}
+.num{font-family:var(--num-font);line-height:1;min-height:calc(var(--cw) * .26);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(var(--cw) * .2)}
+.num.odd{font-size:calc(var(--cw) * .14);color:#868e96}
+.num.even{font-size:calc(var(--cw) * .26);color:#d9480f}
+body.aid-fade .num.odd{opacity:.28}
+body.aid-even .num.odd{visibility:hidden}
+.brace{position:absolute;height:calc(var(--cw) * .12);border:3px solid var(--accent);border-top:none;border-radius:0 0 12px 12px;pointer-events:none;animation:pop .3s ease-out}
+.brace .lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font-weight:900;font-size:calc(var(--cw) * .12 + 8px);color:var(--accent);background:var(--bg);padding:0 8px;border-radius:8px}
+.brace .lab b{font-family:var(--num-font);font-weight:400;font-size:1.45em;color:#d9480f}
+
 .pair.new{animation:pop .4s ease-out}
 .sock{width:var(--sw);height:calc(var(--sw) * 1.45);border:none;padding:0;background:none;display:block;transition:transform .2s}
 .sock svg{width:100%;height:100%;display:block;pointer-events:none}
 .basket{align-self:center;display:flex;flex-wrap:wrap;gap:calc(var(--sw) * .3);justify-content:center;align-items:flex-end;background:linear-gradient(#e9c46a,#c99a3c);border-radius:20px 20px 40px 40px;padding:14px 20px 18px;border:4px solid #a77b26;min-width:min(90%,420px);
-background-image:repeating-linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.08) 16px 18px)}
+ background-image:repeating-linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.08) 16px 18px)}
 .basket[hidden]{display:none}
 .basket .sock.sel{transform:translateY(-14px) rotate(-8deg) scale(1.1);filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 4px var(--accent))}
 .basket .sock.bad{animation:shake .35s}
@@ -110,44 +121,45 @@ background-image:repeating-linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.
 </head>
 <body>
 <div class="app">
-<div class="topbar">
- <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
- <div class="track" id="track" aria-label="進度"></div>
- <button class="gear" id="gearBtn" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-</div>
-<div class="main" id="main">
- <p class="task" id="task"></p>
- <div class="tools"><button class="tool" id="listen">🔊 再聽一次</button></div>
- <div class="total" id="total" hidden></div>
- <section class="yard" id="yard"></section>
- <section class="ask" id="ask" hidden><p class="q">一共有多少隻襪子？</p><div class="answers" id="answers"></div></section>
- <section class="basket" id="basket" aria-label="洗衣籃"></section>
-</div>
+ <div class="topbar">
+  <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
+  <div class="track" id="track" aria-label="進度"></div>
+  <button class="gear" id="gearBtn" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+ </div>
+ <div class="main" id="main">
+  <p class="task" id="task"></p>
+  <div class="tools"><button class="tool" id="listen">🔊 再聽一次</button></div>
+  <div class="total" id="total" hidden></div>
+  <section class="yard" id="yard"></section>
+  <section class="ask" id="ask" hidden><p class="q">一共有多少隻襪子？</p><div class="answers" id="answers"></div></section>
+  <section class="basket" id="basket" aria-label="洗衣籃"></section>
+ </div>
 </div>
 
 <div class="screen" id="startScreen">
-<a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
-<div class="emoji"><svg class="onesock" viewBox="0 0 60 88" aria-hidden="true"><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="#ff8787" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/><rect x="14" y="24" width="30" height="7" fill="#fff" opacity=".85"/></svg><svg class="onesock" viewBox="0 0 60 88" aria-hidden="true"><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="#ff8787" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/><rect x="14" y="24" width="30" height="7" fill="#fff" opacity=".85"/></svg></div>
-<h1>晾襪子</h1>
-<p>洗衣籃裏的襪子混在一起了。先按一隻襪子，再按和它一樣的另一隻，配成一對晾起來。全部晾好後，由左至右一對一對地數：二、四、六……</p>
-<p class="note" id="voiceNote" hidden></p>
-<button class="big-btn" id="startBtn">開始</button>
+ <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
+ <div class="emoji"><svg class="onesock" viewBox="0 0 60 88" aria-hidden="true"><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="#ff8787" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/><rect x="14" y="24" width="30" height="7" fill="#fff" opacity=".85"/></svg><svg class="onesock" viewBox="0 0 60 88" aria-hidden="true"><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="#ff8787" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/><rect x="14" y="24" width="30" height="7" fill="#fff" opacity=".85"/></svg></div>
+ <h1>晾襪子</h1>
+ <p>洗衣籃裏的襪子混在一起了。先按一隻襪子，再按和它一樣的另一隻，配成一對晾起來。全部晾好後，由左至右一對一對地數：二、四、六……</p>
+ <p class="note" id="voiceNote" hidden></p>
+ <button class="big-btn" id="startBtn">開始</button>
 </div>
 <div class="screen" id="endScreen" hidden>
-<a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
-<div class="emoji" id="endEmoji"><svg class="onesock" viewBox="0 0 60 88" aria-hidden="true"><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="#ff8787" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/><rect x="14" y="24" width="30" height="7" fill="#fff" opacity=".85"/></svg><svg class="onesock" viewBox="0 0 60 88" aria-hidden="true"><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="#ff8787" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/><rect x="14" y="24" width="30" height="7" fill="#fff" opacity=".85"/></svg></div>
-<h1>襪子都晾好了！</h1>
-<div class="score" id="score"></div>
-<p id="endMsg"></p>
-<button class="big-btn" id="againBtn">再玩一次</button>
+ <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
+ <div class="emoji" id="endEmoji"><svg class="onesock" viewBox="0 0 60 88" aria-hidden="true"><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="#ff8787" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/><rect x="14" y="24" width="30" height="7" fill="#fff" opacity=".85"/></svg><svg class="onesock" viewBox="0 0 60 88" aria-hidden="true"><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="#ff8787" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/><rect x="14" y="24" width="30" height="7" fill="#fff" opacity=".85"/></svg></div>
+ <h1>襪子都晾好了！</h1>
+ <div class="score" id="score"></div>
+ <p id="endMsg"></p>
+ <button class="big-btn" id="againBtn">再玩一次</button>
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-label="設定">
-<h2>設定</h2>
-<div class="row"><span>難度</span><div class="seg" data-key="level"><button data-val="10">10 以內</button><button data-val="20">20 以內</button><button data-val="40">40 以內</button></div></div>
-<div class="row"><span>停下多久才提示</span><div class="seg" data-key="hintAfter"><button data-val="5">5 秒</button><button data-val="8">8 秒</button><button data-val="0">不提示</button></div></div>
-<div class="row"><span>聲效</span><div class="seg" data-key="sfx"><button data-val="on">開</button><button data-val="off">關</button></div></div>
-<button class="big-btn" id="applyBtn">套用並重新開始</button>
+ <h2>設定</h2>
+ <div class="row"><span>難度</span><div class="seg" data-key="level"><button data-val="10">10 以內</button><button data-val="20">20 以內</button><button data-val="40">40 以內</button></div></div>
+ <div class="row"><span>號碼提示</span><div class="seg" data-key="aid"><button data-val="all">全部號碼</button><button data-val="fade">單數變淡</button><button data-val="even">只有雙數</button></div></div>
+ <div class="row"><span>停下多久才提示</span><div class="seg" data-key="hintAfter"><button data-val="5">5 秒</button><button data-val="8">8 秒</button><button data-val="0">不提示</button></div></div>
+ <div class="row"><span>聲效</span><div class="seg" data-key="sfx"><button data-val="on">開</button><button data-val="off">關</button></div></div>
+ <button class="big-btn" id="applyBtn">套用並重新開始</button>
 </div>
 
 <script>
@@ -159,352 +171,399 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.fl
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const CN = ['零','一','二','三','四','五','六','七','八','九','十'];
 function toCN(n){
-if (n <= 10) return CN[n];
-const t = Math.floor(n / 10), u = n % 10;
-return (t === 1 ? '' : CN[t]) + '十' + (u ? CN[u] : '');
+ if (n <= 10) return CN[n];
+ const t = Math.floor(n / 10), u = n % 10;
+ return (t === 1 ? '' : CN[t]) + '十' + (u ? CN[u] : '');
 }
 
 /* ---------- 設定（自動儲存於本機） ---------- */
 function useSettings(key, defaults){
-const s = Object.assign({}, defaults);
-try { Object.assign(s, JSON.parse(localStorage.getItem(key) || '{}')); } catch(e){}
-for (const k in defaults){
-  const seg = document.querySelector(`.seg[data-key="${k}"]`);
-  if (seg && ![...seg.querySelectorAll('button')].some(b => b.dataset.val === String(s[k]))) s[k] = defaults[k];
-}
-const sync = () => document.querySelectorAll('.seg').forEach(seg =>
-  seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === String(s[seg.dataset.key])))));
-document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; s[seg.dataset.key] = b.dataset.val; sync();
-}));
-s.save = () => { try { const o = {}; for (const k in defaults) o[k] = s[k]; localStorage.setItem(key, JSON.stringify(o)); } catch(e){} };
-s.sync = sync; sync();
-return s;
+ const s = Object.assign({}, defaults);
+ try { Object.assign(s, JSON.parse(localStorage.getItem(key) || '{}')); } catch(e){}
+ for (const k in defaults){
+   const seg = document.querySelector(`.seg[data-key="${k}"]`);
+   if (seg && ![...seg.querySelectorAll('button')].some(b => b.dataset.val === String(s[k]))) s[k] = defaults[k];
+ }
+ const sync = () => document.querySelectorAll('.seg').forEach(seg =>
+   seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === String(s[seg.dataset.key])))));
+ document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+   const b = e.target.closest('button'); if (!b) return; s[seg.dataset.key] = b.dataset.val; sync();
+ }));
+ s.save = () => { try { const o = {}; for (const k in defaults) o[k] = s[k]; localStorage.setItem(key, JSON.stringify(o)); } catch(e){} };
+ s.sync = sync; sync();
+ return s;
 }
 
 /* ---------- 讀音 ----------
- 數字：組合上一層 audio 資料夾的 1.mp3 至 10.mp3
-       （1–10 直接讀；11–19 = 十 + 個位；20、30… = 幾 + 十；21–99 = 幾 + 十 + 個位）
- 其他字詞（例如「樓」「蚊」）：用裝置的廣東話語音（iPad：Sinji；Windows：Danny）；
-       如裝置沒有廣東話語音，字詞會略過，只讀數字。
- 做法與「認識數字」相同：mp3 先下載到記憶體，再用 <audio> 播放，iPad 上較穩定。 */
+  數字：組合上一層 audio 資料夾的 1.mp3 至 10.mp3
+        （1–10 直接讀；11–19 = 十 + 個位；20、30… = 幾 + 十；21–99 = 幾 + 十 + 個位）
+  其他字詞（例如「樓」「蚊」）：用裝置的廣東話語音（iPad：Sinji；Windows：Danny）；
+        如裝置沒有廣東話語音，字詞會略過，只讀數字。
+  做法與「認識數字」相同：mp3 先下載到記憶體，再用 <audio> 播放，iPad 上較穩定。 */
 const AUDIO_DIR = '../audio/';
 const Voice = (() => {
-const players = {}; let cur = null, failed = false, token = 0, ttsVoice = null;
-const ready = Promise.all([1,2,3,4,5,6,7,8,9,10].map(async n => {
-  const r = await fetch(AUDIO_DIR + n + '.mp3');
-  if (!r.ok) throw new Error('找不到 ' + n + '.mp3');
-  const a = new Audio(URL.createObjectURL(await r.blob())); a.preload = 'auto'; a.load(); players[n] = a;
-})).catch(e => {
-  failed = true;
-  const note = $('voiceNote');
-  if (note){ note.textContent = '未能載入聲音（' + e.message + '）。請確認上一層 audio 資料夾內有1.mp3至10.mp3。'; note.hidden = false; }
-});
-const within = (p, ms) => Promise.race([p, wait(ms)]);
-const clipsFor = n => {
-  if (n <= 10) return [n];
-  const t = Math.floor(n / 10), u = n % 10;
-  return [...(t === 1 ? [] : [t]), 10, ...(u ? [u] : [])];
-};
-function pickVoice(){
-  if (!('speechSynthesis' in window)) return;
-  const vs = speechSynthesis.getVoices();
-  ttsVoice = vs.find(v => /^(zh[-_]HK|yue)/i.test(v.lang)) || vs.find(v => /Sinji|Danny|Cantonese|粵/i.test(v.name)) || null;
-}
-if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-let unlocked = false;
-function unlock(){ /* 必須在按鍵當下呼叫，iPad 才會允許發聲 */
-  Object.values(players).filter(a => !a._ok && !a._busy).forEach(a => {
-    a._busy = true; a.muted = true; let p;
-    try { p = a.play(); } catch(e){ a._busy = false; a.muted = false; return; }
-    const reset = () => { a._busy = false; a._ok = true; if (cur === a){ a.muted = false; return; } a.pause(); a.currentTime = 0; a.muted = false; };
-    p && p.then ? p.then(reset).catch(() => { a._busy = false; a.muted = false; }) : reset();
-  });
-  if (!unlocked && 'speechSynthesis' in window){
-    unlocked = true;
-    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch(e){}
-  }
-}
-function playClip(n){ return new Promise(resolve => {
-  const a = players[n]; if (!a) return resolve();
-  let done = false;
-  const fin = () => { if (done) return; done = true; clearTimeout(g); a.removeEventListener('ended', fin); a.removeEventListener('error', fin); if (cur === a) cur = null; resolve(); };
-  a.addEventListener('ended', fin); a.addEventListener('error', fin);
-  const g = setTimeout(fin, ((isFinite(a.duration) && a.duration > 0 ? a.duration : 2) + 1.5) * 1000);
-  cur = a;
-  try { a.muted = false; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(fin); } catch(e){ fin(); }
-}); }
-function sayText(t){ return new Promise(resolve => {
-  if (!ttsVoice) return resolve();
-  const u = new SpeechSynthesisUtterance(t); u.voice = ttsVoice; u.lang = ttsVoice.lang; u.rate = .95;
-  let done = false;
-  const fin = () => { if (done) return; done = true; clearTimeout(g); resolve(); };
-  u.onend = fin; u.onerror = fin;
-  const g = setTimeout(fin, 900 + t.length * 450);
-  speechSynthesis.speak(u);
-}); }
-/* say([ '去', 23, '樓' ])：數字用錄音，文字用裝置語音；讀完才 resolve。被 stop() 中斷時回傳 false */
-async function say(parts, gap = 110){
-  stop(); const run = token;
-  unlock();
-  await within(ready, 5000); if (run !== token) return false;
-  for (const p of [].concat(parts)){
-    if (typeof p === 'number'){
-      if (failed) continue;
-      const cl = clipsFor(p);
-      for (let i = 0; i < cl.length; i++){
-        await playClip(cl[i]); if (run !== token) return false;
-        if (i < cl.length - 1){ await wait(gap); if (run !== token) return false; }
-      }
-    } else {
-      await sayText(p); if (run !== token) return false;
-    }
-    await wait(80); if (run !== token) return false;
-  }
-  return true;
-}
-function stop(){
-  token++;
-  if (cur){ try { cur.pause(); } catch(e){} cur = null; }
-  if ('speechSynthesis' in window) try { speechSynthesis.cancel(); } catch(e){}
-}
-document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-window.addEventListener('pagehide', stop);
-return { say, stop, unlock, ready };
+ const players = {}; let cur = null, failed = false, token = 0, ttsVoice = null;
+ const ready = Promise.all([1,2,3,4,5,6,7,8,9,10].map(async n => {
+   const r = await fetch(AUDIO_DIR + n + '.mp3');
+   if (!r.ok) throw new Error('找不到 ' + n + '.mp3');
+   const a = new Audio(URL.createObjectURL(await r.blob())); a.preload = 'auto'; a.load(); players[n] = a;
+ })).catch(e => {
+   failed = true;
+   const note = $('voiceNote');
+   if (note){ note.textContent = '未能載入聲音（' + e.message + '）。請確認上一層 audio 資料夾內有1.mp3至10.mp3。'; note.hidden = false; }
+ });
+ const within = (p, ms) => Promise.race([p, wait(ms)]);
+ const clipsFor = n => {
+   if (n <= 10) return [n];
+   const t = Math.floor(n / 10), u = n % 10;
+   return [...(t === 1 ? [] : [t]), 10, ...(u ? [u] : [])];
+ };
+ function pickVoice(){
+   if (!('speechSynthesis' in window)) return;
+   const vs = speechSynthesis.getVoices();
+   ttsVoice = vs.find(v => /^(zh[-_]HK|yue)/i.test(v.lang)) || vs.find(v => /Sinji|Danny|Cantonese|粵/i.test(v.name)) || null;
+ }
+ if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+ let unlocked = false;
+ function unlock(){ /* 必須在按鍵當下呼叫，iPad 才會允許發聲 */
+   Object.values(players).filter(a => !a._ok && !a._busy).forEach(a => {
+     a._busy = true; a.muted = true; let p;
+     try { p = a.play(); } catch(e){ a._busy = false; a.muted = false; return; }
+     const reset = () => { a._busy = false; a._ok = true; if (cur === a){ a.muted = false; return; } a.pause(); a.currentTime = 0; a.muted = false; };
+     p && p.then ? p.then(reset).catch(() => { a._busy = false; a.muted = false; }) : reset();
+   });
+   if (!unlocked && 'speechSynthesis' in window){
+     unlocked = true;
+     try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch(e){}
+   }
+ }
+ function playClip(n){ return new Promise(resolve => {
+   const a = players[n]; if (!a) return resolve();
+   let done = false;
+   const fin = () => { if (done) return; done = true; clearTimeout(g); a.removeEventListener('ended', fin); a.removeEventListener('error', fin); if (cur === a) cur = null; resolve(); };
+   a.addEventListener('ended', fin); a.addEventListener('error', fin);
+   const g = setTimeout(fin, ((isFinite(a.duration) && a.duration > 0 ? a.duration : 2) + 1.5) * 1000);
+   cur = a;
+   try { a.muted = false; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(fin); } catch(e){ fin(); }
+ }); }
+ function sayText(t){ return new Promise(resolve => {
+   if (!ttsVoice) return resolve();
+   const u = new SpeechSynthesisUtterance(t); u.voice = ttsVoice; u.lang = ttsVoice.lang; u.rate = .95;
+   let done = false;
+   const fin = () => { if (done) return; done = true; clearTimeout(g); resolve(); };
+   u.onend = fin; u.onerror = fin;
+   const g = setTimeout(fin, 900 + t.length * 450);
+   speechSynthesis.speak(u);
+ }); }
+ /* say([ '去', 23, '樓' ])：數字用錄音，文字用裝置語音；讀完才 resolve。被 stop() 中斷時回傳 false */
+ async function say(parts, gap = 110){
+   stop(); const run = token;
+   unlock();
+   await within(ready, 5000); if (run !== token) return false;
+   for (const p of [].concat(parts)){
+     if (typeof p === 'number'){
+       if (failed) continue;
+       const cl = clipsFor(p);
+       for (let i = 0; i < cl.length; i++){
+         await playClip(cl[i]); if (run !== token) return false;
+         if (i < cl.length - 1){ await wait(gap); if (run !== token) return false; }
+       }
+     } else {
+       await sayText(p); if (run !== token) return false;
+     }
+     await wait(80); if (run !== token) return false;
+   }
+   return true;
+ }
+ function stop(){
+   token++;
+   if (cur){ try { cur.pause(); } catch(e){} cur = null; }
+   if ('speechSynthesis' in window) try { speechSynthesis.cancel(); } catch(e){}
+ }
+ document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+ window.addEventListener('pagehide', stop);
+ return { say, stop, unlock, ready };
 })();
 
 /* ---------- 聲效 ----------
- 以程式合成 WAV，再用 <audio> 播放（iPad 靜音模式下仍可發聲）。 */
+  以程式合成 WAV，再用 <audio> 播放（iPad 靜音模式下仍可發聲）。 */
 const Sfx = (() => {
-const SR = 22050;
-const SOUNDS = {
-  tap:     { len:.12, notes:[[620,0,.07,'sine',.25]] },
-  coin:    { len:.3,  notes:[[1320,0,.08,'sine',.3],[1760,.06,.22,'sine',.3]] },
-  ding:    { len:1.1, notes:[[880,0,.9,'sine',.35],[1108.73,.35,.75,'sine',.3]] },
-  correct: { len:.8,  notes:[[523.25,0,.22,'tri',.4],[659.25,.09,.22,'tri',.4],[783.99,.18,.22,'tri',.4],[1046.5,.27,.45,'tri',.45],[2093,.3,.4,'sine',.12]] },
-  wrong:   { len:.55, notes:[[330,0,.18,'tri',.45,300],[247,.2,.3,'tri',.45,196]] },
-  up:      { len:.7,  notes:[[392,0,.2,'tri',.35],[523.25,.15,.2,'tri',.35],[659.25,.3,.2,'tri',.35],[783.99,.45,.25,'tri',.35]] },
-  down:    { len:.8,  notes:[[700,0,.75,'tri',.35,180]] },
-  finish:  { len:1.4, notes:[[523.25,0,.3,'tri',.38],[659.25,.12,.3,'tri',.38],[783.99,.24,.3,'tri',.38],[1046.5,.36,.5,'tri',.4],[1318.5,.5,.8,'sine',.1],[1567.98,.5,.8,'sine',.1]] }
-};
-function renderWav({ len, notes }){
-  const n = Math.ceil(len * SR), buf = new Float32Array(n);
-  for (const [f, at, dur, type, vol, glide] of notes){
-    const s0 = Math.floor(at * SR), sN = Math.floor(dur * SR), atk = .015; let ph = 0;
-    for (let i = 0; i < sN && s0 + i < n; i++){
-      const t = i / SR, fr = glide ? f * Math.pow(glide / f, t / dur) : f;
-      ph += 2 * Math.PI * fr / SR;
-      const w = type === 'sine' ? Math.sin(ph) : (2 / Math.PI) * Math.asin(Math.sin(ph));
-      buf[s0 + i] += w * (t < atk ? t / atk : Math.pow(1 - (t - atk) / (dur - atk), 2)) * vol;
-    }
-  }
-  const out = new DataView(new ArrayBuffer(44 + n * 2));
-  const str = (o, x) => [...x].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
-  str(0,'RIFF'); out.setUint32(4, 36 + n * 2, true); str(8,'WAVE'); str(12,'fmt ');
-  out.setUint32(16,16,true); out.setUint16(20,1,true); out.setUint16(22,1,true);
-  out.setUint32(24,SR,true); out.setUint32(28,SR*2,true); out.setUint16(32,2,true); out.setUint16(34,16,true);
-  str(36,'data'); out.setUint32(40, n * 2, true);
-  for (let i = 0; i < n; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, buf[i])) * 32767, true);
-  return URL.createObjectURL(new Blob([out], { type:'audio/wav' }));
-}
-const players = {};
-for (const k in SOUNDS){ const a = new Audio(renderWav(SOUNDS[k])); a.preload = 'auto'; players[k] = a; }
-let unlocked = false, enabled = () => true;
-function unlock(){
-  Voice.unlock();
-  if (unlocked) return; unlocked = true;
-  Object.values(players).forEach(a => {
-    a.muted = true; const p = a.play();
-    const reset = () => { a.pause(); a.currentTime = 0; a.muted = false; };
-    p && p.then ? p.then(reset).catch(() => { a.muted = false; unlocked = false; }) : reset();
-  });
-}
-function play(k){
-  if (!enabled()) return; const a = players[k]; if (!a) return;
-  try { a.muted = false; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(() => {}); } catch(e){}
-}
-return { play, unlock, setEnabled: fn => { enabled = fn; } };
+ const SR = 22050;
+ const SOUNDS = {
+   tap:     { len:.12, notes:[[620,0,.07,'sine',.25]] },
+   coin:    { len:.3,  notes:[[1320,0,.08,'sine',.3],[1760,.06,.22,'sine',.3]] },
+   ding:    { len:1.1, notes:[[880,0,.9,'sine',.35],[1108.73,.35,.75,'sine',.3]] },
+   correct: { len:.8,  notes:[[523.25,0,.22,'tri',.4],[659.25,.09,.22,'tri',.4],[783.99,.18,.22,'tri',.4],[1046.5,.27,.45,'tri',.45],[2093,.3,.4,'sine',.12]] },
+   wrong:   { len:.55, notes:[[330,0,.18,'tri',.45,300],[247,.2,.3,'tri',.45,196]] },
+   up:      { len:.7,  notes:[[392,0,.2,'tri',.35],[523.25,.15,.2,'tri',.35],[659.25,.3,.2,'tri',.35],[783.99,.45,.25,'tri',.35]] },
+   down:    { len:.8,  notes:[[700,0,.75,'tri',.35,180]] },
+   finish:  { len:1.4, notes:[[523.25,0,.3,'tri',.38],[659.25,.12,.3,'tri',.38],[783.99,.24,.3,'tri',.38],[1046.5,.36,.5,'tri',.4],[1318.5,.5,.8,'sine',.1],[1567.98,.5,.8,'sine',.1]] }
+ };
+ function renderWav({ len, notes }){
+   const n = Math.ceil(len * SR), buf = new Float32Array(n);
+   for (const [f, at, dur, type, vol, glide] of notes){
+     const s0 = Math.floor(at * SR), sN = Math.floor(dur * SR), atk = .015; let ph = 0;
+     for (let i = 0; i < sN && s0 + i < n; i++){
+       const t = i / SR, fr = glide ? f * Math.pow(glide / f, t / dur) : f;
+       ph += 2 * Math.PI * fr / SR;
+       const w = type === 'sine' ? Math.sin(ph) : (2 / Math.PI) * Math.asin(Math.sin(ph));
+       buf[s0 + i] += w * (t < atk ? t / atk : Math.pow(1 - (t - atk) / (dur - atk), 2)) * vol;
+     }
+   }
+   const out = new DataView(new ArrayBuffer(44 + n * 2));
+   const str = (o, x) => [...x].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+   str(0,'RIFF'); out.setUint32(4, 36 + n * 2, true); str(8,'WAVE'); str(12,'fmt ');
+   out.setUint32(16,16,true); out.setUint16(20,1,true); out.setUint16(22,1,true);
+   out.setUint32(24,SR,true); out.setUint32(28,SR*2,true); out.setUint16(32,2,true); out.setUint16(34,16,true);
+   str(36,'data'); out.setUint32(40, n * 2, true);
+   for (let i = 0; i < n; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, buf[i])) * 32767, true);
+   return URL.createObjectURL(new Blob([out], { type:'audio/wav' }));
+ }
+ const players = {};
+ for (const k in SOUNDS){ const a = new Audio(renderWav(SOUNDS[k])); a.preload = 'auto'; players[k] = a; }
+ let unlocked = false, enabled = () => true;
+ function unlock(){
+   Voice.unlock();
+   if (unlocked) return; unlocked = true;
+   Object.values(players).forEach(a => {
+     a.muted = true; const p = a.play();
+     const reset = () => { a.pause(); a.currentTime = 0; a.muted = false; };
+     p && p.then ? p.then(reset).catch(() => { a.muted = false; unlocked = false; }) : reset();
+   });
+ }
+ function play(k){
+   if (!enabled()) return; const a = players[k]; if (!a) return;
+   try { a.muted = false; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(() => {}); } catch(e){}
+ }
+ return { play, unlock, setEnabled: fn => { enabled = fn; } };
 })();
 
 /* ---------- 進度點 ---------- */
 function Track(el, rounds){
-const res = [];
-el.innerHTML = '';
-for (let k = 0; k < rounds; k++){ const s = document.createElement('span'); s.className = 'dot'; el.appendChild(s); }
-return {
-  results: res,
-  update(i){ [...el.children].forEach((s, k) => { s.className = 'dot' + (res[k] === true ? ' star' : res[k] === false ? ' done' : k === i ? ' now' : ''); }); },
-  stars(){ return res.filter(Boolean).length; }
-};
+ const res = [];
+ el.innerHTML = '';
+ for (let k = 0; k < rounds; k++){ const s = document.createElement('span'); s.className = 'dot'; el.appendChild(s); }
+ return {
+   results: res,
+   update(i){ [...el.children].forEach((s, k) => { s.className = 'dot' + (res[k] === true ? ' star' : res[k] === false ? ' done' : k === i ? ' now' : ''); }); },
+   stars(){ return res.filter(Boolean).length; }
+ };
 }
 
 /* PWA：離線快取 */
 if ('serviceWorker' in navigator && location.protocol !== 'file:')
-window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
 
 /* ---------- 共用流程：每局若干回合，第一次便答對可得一粒星 ---------- */
 const SPEAKER = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
 document.querySelectorAll('.say').forEach(b => { if (!b.innerHTML.trim()) b.innerHTML = SPEAKER; });
 const Game = {
-rounds:10, i:0, retried:false, token:0, track:null,
-onRound(){}, endText(stars){ return ''; },
-start(){ Voice.stop(); this.i = 0; this.track = Track($('track'), this.rounds); this.onNew && this.onNew(); this.next(); },
-next(){
-  this.token++; this.retried = false;
-  if (this.i >= this.rounds) return this.end();
-  this.track.update(this.i); this.onRound(this.token);
-},
-miss(){ this.retried = true; Sfx.play('wrong'); },
-async win(spoken, pause = 700){
-  const tok = this.token;
-  this.track.results[this.i] = !this.retried; this.track.update(this.i);
-  Sfx.play('correct');
-  if (spoken) await Voice.say(spoken);
-  if (tok !== this.token) return;
-  await wait(pause); if (tok !== this.token) return;
-  this.i++; this.next();
-},
-end(){
-  Voice.stop();
-  const stars = this.track.stars();
-  $('score').textContent = `★ ${stars} / ${this.rounds}`;
-  $('endMsg').textContent = this.endText(stars);
-  $('endScreen').hidden = false; Sfx.play('finish');
-}
+ rounds:10, i:0, retried:false, token:0, track:null,
+ onRound(){}, endText(stars){ return ''; },
+ start(){ Voice.stop(); this.i = 0; this.track = Track($('track'), this.rounds); this.onNew && this.onNew(); this.next(); },
+ next(){
+   this.token++; this.retried = false;
+   if (this.i >= this.rounds) return this.end();
+   this.track.update(this.i); this.onRound(this.token);
+ },
+ miss(){ this.retried = true; Sfx.play('wrong'); },
+ async win(spoken, pause = 700){
+   const tok = this.token;
+   this.track.results[this.i] = !this.retried; this.track.update(this.i);
+   Sfx.play('correct');
+   if (spoken) await Voice.say(spoken);
+   if (tok !== this.token) return;
+   await wait(pause); if (tok !== this.token) return;
+   this.i++; this.next();
+ },
+ end(){
+   Voice.stop();
+   const stars = this.track.stars();
+   $('score').textContent = `★ ${stars} / ${this.rounds}`;
+   $('endMsg').textContent = this.endText(stars);
+   $('endScreen').hidden = false; Sfx.play('finish');
+ }
 };
 function shakeEl(el){ el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); }
 
 /* 襪子款式：顏色 × 花紋，每回合每對都不同 */
 const COLORS = ['#e03131','#1c7ed6','#2f9e44','#f08c00','#9c36b5','#e64980','#0c8599','#fab005'];
 const PATTERNS = ['plain','stripe','dot'];
-const settings = useSettings('rcgs-socks', { level:'10', hintAfter:'5', sfx:'on' });
+const settings = useSettings('rcgs-socks', { level:'10', aid:'all', hintAfter:'5', sfx:'on' });
+/* ---------- 學習提示：每件的號碼、括號「○ 組，一共 ○」 ----------
+  號碼提示三個層次（設定：aid）：
+   all  全部號碼：1、2、3、4……（單數細而淡，雙數大而顯眼）
+   fade 單數變淡：單數幾乎看不見，只讀雙數
+   even 只有雙數
+  累計的數字寫在每格第二件下面（數到這一件是幾多），不寫在格子中間。 */
+function applyAid(){
+ ['all', 'fade', 'even'].forEach(a => document.body.classList.toggle('aid-' + a, settings.aid === a));
+}
+document.querySelectorAll('.seg[data-key="aid"]').forEach(seg => seg.addEventListener('click', () => setTimeout(applyAid)));
+applyAid();
+function setNum(el, n){
+ el.textContent = n; el.className = 'num ' + (n % 2 ? 'odd' : 'even');
+}
+/* 在已數的東西下面畫括號；分行時每行一個括號，最後一個括號寫上說明（例如「2 組，一共 4 粒」） */
+function bracesFor(box, items, label){
+ box.querySelectorAll(':scope > .brace').forEach(b => b.remove());
+ if (!items.length) return;
+ const B = box.getBoundingClientRect(), rows = [];
+ items.forEach(el => {
+   const r = el.getBoundingClientRect(), top = r.top - B.top;
+   const row = rows.find(x => Math.abs(x.top - top) < 6);
+   row ? row.rs.push(r) : rows.push({ top, rs:[r] });
+ });
+ rows.forEach((row, i) => {
+   const L = Math.min(...row.rs.map(r => r.left)) - B.left, R = Math.max(...row.rs.map(r => r.right)) - B.left;
+   const bottom = Math.max(...row.rs.map(r => r.bottom)) - B.top;
+   const b = document.createElement('div'); b.className = 'brace';
+   b.style.left = L + 'px'; b.style.width = (R - L) + 'px'; b.style.top = (bottom + 6) + 'px';
+   if (i === rows.length - 1) b.innerHTML = `<span class="lab">${label}</span>`;
+   box.appendChild(b);
+ });
+}
+function drawBraces(grid, count, unit, label){
+ const items = [...grid.querySelectorAll(':scope > .cell')].slice(0, count);
+ bracesFor(grid, items, label || `${count} 組，一共 <b>${count * 2}</b> ${unit}`);
+}
+
 Sfx.setEnabled(() => settings.sfx === 'on');
 const S = { total:0, pre:0, work:0, styles:[], sel:null, busy:true, phase:'pair', cur:0, hung:0, idle:0 };
 Game.rounds = 6;
 let uid = 0;
 function sockSVG(st){
-const id = 'p' + (uid++), c = st.c;
-const pat = st.p === 'stripe' ? `<pattern id="${id}" width="20" height="16" patternUnits="userSpaceOnUse"><rect width="20" height="16" fill="${c}"/><rect width="20" height="6" fill="#fff" opacity=".85"/></pattern>`
-         : st.p === 'dot' ? `<pattern id="${id}" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="${c}"/><circle cx="9" cy="9" r="4" fill="#fff" opacity=".9"/></pattern>` : '';
-const fill = st.p === 'plain' ? c : `url(#${id})`;
-return `<svg viewBox="0 0 60 88"><defs>${pat}</defs><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="${fill}" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/></svg>`;
+ const id = 'p' + (uid++), c = st.c;
+ const pat = st.p === 'stripe' ? `<pattern id="${id}" width="20" height="16" patternUnits="userSpaceOnUse"><rect width="20" height="16" fill="${c}"/><rect width="20" height="6" fill="#fff" opacity=".85"/></pattern>`
+          : st.p === 'dot' ? `<pattern id="${id}" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="${c}"/><circle cx="9" cy="9" r="4" fill="#fff" opacity=".9"/></pattern>` : '';
+ const fill = st.p === 'plain' ? c : `url(#${id})`;
+ return `<svg viewBox="0 0 60 88"><defs>${pat}</defs><path d="M14 2h30v46c0 4 2 6 6 9l4 3c6 5 5 16-3 22-5 4-12 4-18 0L12 70C6 66 4 60 6 54l6-10z" fill="${fill}" stroke="#343a40" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="2" width="34" height="10" rx="3" fill="#fff" stroke="#343a40" stroke-width="3"/></svg>`;
 }
 function plan(){
-const r = { '10':[1, 5], '20':[4, 10], '40':[8, 20] }[settings.level];
-if (settings.level === '10'){ const t = [1, 2, 3, 3, 4, 5][Game.i]; return [t, 0]; }
-const t = rand(r[0], r[1]), w = Math.min(t, rand(2, 4));
-return [t, t - w];      /* 較大難度：部分襪子已晾好，籃裏只有二至四對 */
+ const r = { '10':[1, 5], '20':[4, 10], '40':[8, 20] }[settings.level];
+ if (settings.level === '10'){ const t = [1, 2, 3, 3, 4, 5][Game.i]; return [t, 0]; }
+ const t = rand(r[0], r[1]), w = Math.min(t, rand(2, 4));
+ return [t, t - w];      /* 較大難度：部分襪子已晾好，籃裏只有二至四對 */
 }
 function sizeUp(){
-const y = $('yard').getBoundingClientRect(), lines = Math.ceil(S.total / 5) || 1, per = Math.min(S.total, 5) || 1;
-const byW = (y.width - 20) / (per * 2.7), byH = (Math.max(y.height, 200) - 10) / (lines * 2.3);
-document.documentElement.style.setProperty('--sw', Math.max(30, Math.min(byW, byH, 76)) + 'px');
+ const y = $('yard').getBoundingClientRect(), lines = Math.ceil(S.total / 5) || 1, per = Math.min(S.total, 5) || 1;
+ const byW = (y.width - 20) / (per * 2.7), byH = (Math.max(y.height, 200) - 10 - lines * 30) / (lines * 3.5);
+ const sw = Math.max(18, Math.min(byW, byH, 76));
+ document.documentElement.style.setProperty('--sw', sw + 'px');
+ document.documentElement.style.setProperty('--cw', sw * 2.2 + 'px');   /* 號碼和括號的大小 */
+ requestAnimationFrame(litBraces);
 }
 window.addEventListener('resize', () => { if (S.total) sizeUp(); });
 function lineFor(k){
-const yard = $('yard'), li = Math.floor(k / 5);
-while (yard.children.length <= li){ const l = document.createElement('div'); l.className = 'line'; yard.appendChild(l); }
-return yard.children[li];
+ const yard = $('yard'), li = Math.floor(k / 5);
+ while (yard.children.length <= li){ const l = document.createElement('div'); l.className = 'line'; yard.appendChild(l); }
+ return yard.children[li];
 }
 function hang(styleIdx, isNew){
-const k = S.hung++, p = document.createElement('button'); p.className = 'pair' + (isNew ? ' new' : ''); p.dataset.k = k;
-p.innerHTML = `<span class="sock">${sockSVG(S.styles[styleIdx])}</span><span class="sock">${sockSVG(S.styles[styleIdx])}</span>`;
-p.setAttribute('aria-label', '一對襪子');
-p.onclick = () => { Sfx.unlock(); tapPair(k, p); };
-lineFor(k).appendChild(p);
+ const k = S.hung++, p = document.createElement('button'); p.className = 'pair' + (isNew ? ' new' : ''); p.dataset.k = k;
+ p.innerHTML = `<span class="sc"><span class="sock">${sockSVG(S.styles[styleIdx])}</span><span class="num"></span></span>`.repeat(1) + `<span class="sc"><span class="sock">${sockSVG(S.styles[styleIdx])}</span><span class="num"></span></span>`;
+ p.setAttribute('aria-label', '一對襪子');
+ p.onclick = () => { Sfx.unlock(); tapPair(k, p); };
+ lineFor(k).appendChild(p);
 }
+/* 例：「3 對，一共 6 隻」 */
+function sockLabel(c){ return `${c} 對，一共 <b>${c * 2}</b> 隻`; }
+function litBraces(){ const lit = [...$('yard').querySelectorAll('.pair.lit')]; bracesFor($('yard'), lit, sockLabel(lit.length)); }
 function resetIdle(){
-clearTimeout(S.idle); const s = Number(settings.hintAfter); if (!s || S.busy) return;
-S.idle = setTimeout(() => {
-  if (S.busy) return;
-  if (S.phase === 'pair'){
-    const socks = [...$('basket').querySelectorAll('.sock')];
-    const a = S.sel || socks[0]; if (a){ const m = socks.find(x => x !== a && x.dataset.s === a.dataset.s); [a, m].forEach(x => { if (x){ x.classList.remove('hint'); void x.offsetWidth; x.classList.add('hint'); } }); }
-  } else if (S.phase === 'count'){
-    const p = $('yard').querySelector(`.pair[data-k="${S.cur}"]`); if (p){ p.classList.remove('hint'); void p.offsetWidth; p.classList.add('hint'); }
-  }
-  resetIdle();
-}, s * 1000);
+ clearTimeout(S.idle); const s = Number(settings.hintAfter); if (!s || S.busy) return;
+ S.idle = setTimeout(() => {
+   if (S.busy) return;
+   if (S.phase === 'pair'){
+     const socks = [...$('basket').querySelectorAll('.sock')];
+     const a = S.sel || socks[0]; if (a){ const m = socks.find(x => x !== a && x.dataset.s === a.dataset.s); [a, m].forEach(x => { if (x){ x.classList.remove('hint'); void x.offsetWidth; x.classList.add('hint'); } }); }
+   } else if (S.phase === 'count'){
+     const p = $('yard').querySelector(`.pair[data-k="${S.cur}"]`); if (p){ p.classList.remove('hint'); void p.offsetWidth; p.classList.add('hint'); }
+   }
+   resetIdle();
+ }, s * 1000);
 }
 Game.onRound = tok => {
-const [t, pre] = plan(); S.total = t; S.pre = pre; S.work = t - pre; S.hung = 0; S.sel = null; S.cur = 0; S.busy = false;
-const combos = shuffle(COLORS.flatMap(c => PATTERNS.map(p => ({ c, p }))));
-S.styles = combos.slice(0, t);
-$('yard').innerHTML = ''; $('ask').hidden = true; $('total').hidden = true;
-for (let k = 0; k < pre; k++) hang(k, false);
-const bask = $('basket'); bask.innerHTML = ''; bask.hidden = false;
-const socks = [];
-for (let k = pre; k < t; k++) for (let j = 0; j < 2; j++){
-  const s = document.createElement('button'); s.className = 'sock'; s.dataset.s = k; s.innerHTML = sockSVG(S.styles[k]);
-  s.setAttribute('aria-label', '襪子'); s.onclick = () => { Sfx.unlock(); pickSock(s); };
-  socks.push(s);
-}
-shuffle(socks).forEach(s => bask.appendChild(s));
-S.phase = 'pair';
-$('task').textContent = pre ? `已晾好 ${pre} 對。把籃裏的襪子配成一對對。` : '把一樣的兩隻襪子配成一對。';
-sizeUp(); speak(); resetIdle();
+ const [t, pre] = plan(); S.total = t; S.pre = pre; S.work = t - pre; S.hung = 0; S.sel = null; S.cur = 0; S.busy = false;
+ const combos = shuffle(COLORS.flatMap(c => PATTERNS.map(p => ({ c, p }))));
+ S.styles = combos.slice(0, t);
+ $('yard').innerHTML = ''; $('ask').hidden = true; $('total').hidden = true;
+ for (let k = 0; k < pre; k++) hang(k, false);
+ const bask = $('basket'); bask.innerHTML = ''; bask.hidden = false;
+ const socks = [];
+ for (let k = pre; k < t; k++) for (let j = 0; j < 2; j++){
+   const s = document.createElement('button'); s.className = 'sock'; s.dataset.s = k; s.innerHTML = sockSVG(S.styles[k]);
+   s.setAttribute('aria-label', '襪子'); s.onclick = () => { Sfx.unlock(); pickSock(s); };
+   socks.push(s);
+ }
+ shuffle(socks).forEach(s => bask.appendChild(s));
+ S.phase = 'pair';
+ $('task').textContent = pre ? `已晾好 ${pre} 對。把籃裏的襪子配成一對對。` : '把一樣的兩隻襪子配成一對。';
+ sizeUp(); speak(); resetIdle();
 };
 function speak(){
-if (S.phase === 'pair') return Voice.say(['揀兩隻一樣嘅襪，配成一對']);
-if (S.phase === 'count') return Voice.say(['由左至右，一對一對噉數']);
-Voice.say(['一共有幾多隻襪？']);
+ if (S.phase === 'pair') return Voice.say(['揀兩隻一樣嘅襪，配成一對']);
+ if (S.phase === 'count') return Voice.say(['由左至右，一對一對噉數']);
+ Voice.say(['一共有幾多隻襪？']);
 }
 async function pickSock(s){
-resetIdle();
-if (S.busy || S.phase !== 'pair') return;
-if (!S.sel){ S.sel = s; s.classList.add('sel'); Sfx.play('tap'); return; }
-if (S.sel === s){ s.classList.remove('sel'); S.sel = null; return; }
-const a = S.sel; S.sel = null; a.classList.remove('sel');
-if (a.dataset.s !== s.dataset.s){
-  [a, s].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); });
-  Sfx.play('wrong'); $('task').textContent = '這兩隻不一樣，再找找看。';
-  return;
-}
-S.busy = true; const tok = Game.token;
-a.remove(); s.remove(); Sfx.play('coin');
-hang(Number(s.dataset.s), true);
-$('task').textContent = '配成一對了！';
-await wait(350); if (tok !== Game.token) return;
-S.busy = false;
-if (!$('basket').querySelector('.sock')) startCount();
+ resetIdle();
+ if (S.busy || S.phase !== 'pair') return;
+ if (!S.sel){ S.sel = s; s.classList.add('sel'); Sfx.play('tap'); return; }
+ if (S.sel === s){ s.classList.remove('sel'); S.sel = null; return; }
+ const a = S.sel; S.sel = null; a.classList.remove('sel');
+ if (a.dataset.s !== s.dataset.s){
+   [a, s].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); });
+   Sfx.play('wrong'); $('task').textContent = '這兩隻不一樣，再找找看。';
+   return;
+ }
+ S.busy = true; const tok = Game.token;
+ a.remove(); s.remove(); Sfx.play('coin');
+ hang(Number(s.dataset.s), true);
+ $('task').textContent = '配成一對了！';
+ await wait(350); if (tok !== Game.token) return;
+ S.busy = false;
+ if (!$('basket').querySelector('.sock')) startCount();
 }
 async function startCount(){
-S.phase = 'count'; $('basket').hidden = true; sizeUp();
-$('task').textContent = '全部晾好了！由左至右，一對一對地數。';
-await Voice.say(['全部晾好喇！由左至右，一對一對噉數']);
-resetIdle();
+ S.phase = 'count'; $('basket').hidden = true; sizeUp();
+ $('task').textContent = '全部晾好了！由左至右，一對一對地數。';
+ await Voice.say(['全部晾好喇！由左至右，一對一對噉數']);
+ resetIdle();
 }
 async function tapPair(k, el){
-resetIdle();
-if (S.busy || S.phase !== 'count') return;
-if (k !== S.cur){ const c = $('yard').querySelector(`.pair[data-k="${S.cur}"]`); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); return; }
-S.busy = true; const tok = Game.token, n = (k + 1) * 2;
-el.classList.add('lit'); el.insertAdjacentHTML('beforeend', `<span class="badge">${n}</span>`); Sfx.play('tap');
-const t = $('total'); t.hidden = false; t.innerHTML = `數到 <b>${n}</b> 隻`;
-await Voice.say([n]); if (tok !== Game.token) return;
-S.cur++;
-if (S.cur < S.total){ S.busy = false; resetIdle(); return; }
-S.phase = 'ask';
-const n2 = S.total * 2; let other = S.total !== n2 ? S.total : n2 + 2;
-if (Math.random() < .35) other = n2 + (n2 <= 2 || Math.random() < .5 ? 2 : -2);
-const box = $('answers'); box.innerHTML = '';
-shuffle([n2, other]).forEach(v => { const b = document.createElement('button'); b.className = 'ans'; b.textContent = v; b.onclick = () => { Sfx.unlock(); answer(v, b); }; box.appendChild(b); });
-$('total').hidden = true; $('ask').hidden = false; sizeUp(); S.busy = false;
-await Voice.say(['一共有幾多隻襪？']);
+ resetIdle();
+ if (S.busy || S.phase !== 'count') return;
+ if (k !== S.cur){ const c = $('yard').querySelector(`.pair[data-k="${S.cur}"]`); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); return; }
+ S.busy = true; const tok = Game.token, n = (k + 1) * 2;
+ /* 號碼寫在每一隻襪子下面，不寫在整對襪子旁邊 */
+ el.classList.add('lit'); Sfx.play('tap');
+ const nums = el.querySelectorAll('.num'); setNum(nums[0], n - 1); setNum(nums[1], n);
+ const t = $('total'); t.hidden = false; t.innerHTML = sockLabel(k + 1);
+ litBraces();
+ await Voice.say([n]); if (tok !== Game.token) return;
+ S.cur++;
+ if (S.cur < S.total){ S.busy = false; resetIdle(); return; }
+ S.phase = 'ask';
+ const n2 = S.total * 2; let other = S.total !== n2 ? S.total : n2 + 2;
+ if (Math.random() < .35) other = n2 + (n2 <= 2 || Math.random() < .5 ? 2 : -2);
+ const box = $('answers'); box.innerHTML = '';
+ shuffle([n2, other]).forEach(v => { const b = document.createElement('button'); b.className = 'ans'; b.textContent = v; b.onclick = () => { Sfx.unlock(); answer(v, b); }; box.appendChild(b); });
+ $('total').hidden = true; $('ask').hidden = false; sizeUp(); S.busy = false;
+ await Voice.say(['一共有幾多隻襪？']);
 }
 async function answer(v, b){
-if (S.busy) return;
-const n = S.total * 2;
-if (v !== n){
-  b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); Sfx.play('wrong');
-  $('task').textContent = v === S.total ? `有 ${S.total} 對襪子，每對有兩隻，要兩個兩個地數。` : '一對一對地數，再想一想。';
-  Voice.say([v, '？再數一數']); return;
-}
-S.busy = true; clearTimeout(S.idle); b.classList.add('good');
-$('task').textContent = `${S.total} 對襪子，一共有 ${n} 隻。`;
-Game.retried = false;
-await Game.win([S.total, '對襪，一共有', n, '隻'], 900);
+ if (S.busy) return;
+ const n = S.total * 2;
+ if (v !== n){
+   b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); Sfx.play('wrong');
+   $('task').textContent = v === S.total ? `${S.total} 是襪子的對數。一共有多少隻？看看括號。` : '看看最後一隻襪子下面的數字。';
+   Voice.say([v, '？再數一數']); return;
+ }
+ S.busy = true; clearTimeout(S.idle); b.classList.add('good');
+ $('task').textContent = `${S.total} 對襪子，一共有 ${n} 隻。`;
+ Game.retried = false;
+ await Game.win([S.total, '對襪，一共有', n, '隻'], 900);
 }
 $('listen').onclick = () => { Sfx.unlock(); speak(); };
 Game.endText = () => '襪子一對一對的，兩個兩個地數，數得又快又準！';
@@ -513,9 +572,9 @@ $('startBtn').onclick = () => { Sfx.unlock(); $('startScreen').hidden = true; Ga
 $('againBtn').onclick = () => { Sfx.unlock(); $('endScreen').hidden = true; Game.start(); };
 $('gearBtn').onclick = () => { settings.sync(); $('sheet').classList.toggle('open'); };
 $('applyBtn').onclick = () => {
-Sfx.unlock(); settings.save(); $('sheet').classList.remove('open');
-$('endScreen').hidden = true;
-if ($('startScreen').hidden) Game.start(); else Game.onSettings && Game.onSettings();
+ Sfx.unlock(); settings.save(); $('sheet').classList.remove('open');
+ $('endScreen').hidden = true;
+ if ($('startScreen').hidden) Game.start(); else Game.onSettings && Game.onSettings();
 };
 Game.onLoad && Game.onLoad();
 </script>
