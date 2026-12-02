@@ -77,10 +77,13 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .tools{display:flex;justify-content:center}
 .tool{display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:2.5px solid var(--accent);background:#fff;color:var(--accent);font-size:clamp(16px,2.2vmin,22px);font-weight:900}
 .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.grid{display:grid;grid-template-columns:repeat(var(--cols),var(--cw));gap:calc(var(--cw) * .12) calc(var(--cw) * .08);justify-content:center}
-.cell{position:relative;width:var(--cw);aspect-ratio:.95;border-radius:calc(var(--cw) * .12);background:#fff;border:calc(var(--cw) * .025 + 2px) solid #2b8a3e;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6% 4% 6%;transition:background .3s,box-shadow .3s}
-.cell .objs{display:flex;gap:6%;justify-content:center;font-size:calc(var(--cw) * .3);line-height:1}
-.cell .spot{width:62%;aspect-ratio:1.5;border-radius:calc(var(--cw) * .07);border:calc(var(--cw) * .018 + 1.5px) dashed #9bcfa6;background:rgba(155,207,166,.12)}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),var(--cw));gap:calc(var(--cw) * .5 + 16px) calc(var(--cw) * .08);justify-content:center;padding-bottom:calc(var(--cw) * .42 + 12px)}
+.cell{position:relative;width:var(--cw);aspect-ratio:1.05;border-radius:calc(var(--cw) * .12);background:#fff;border:calc(var(--cw) * .025 + 2px) solid #2b8a3e;display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:8% 3% 4%;transition:background .3s,box-shadow .3s}
+.cell .col{display:flex;flex-direction:column;align-items:center;gap:calc(var(--cw) * .05)}
+.cell .obj{font-size:calc(var(--cw) * .3);line-height:1}
+.cell .num{min-height:calc(var(--cw) * .3)}
+/* 數字卡的空位在每格第二件下面：數到這一件是幾多 */
+.cell .spot{width:88%;aspect-ratio:1.3;border-radius:calc(var(--cw) * .07);border:calc(var(--cw) * .018 + 1.5px) dashed #9bcfa6;background:rgba(155,207,166,.12)}
 .cell.now{box-shadow:0 0 0 calc(var(--cw) * .03 + 3px) #b2f2bb}
 .cell.now .spot{border-color:var(--accent);background:rgba(43,138,62,.1)}
 .cell.lit{background:#fff9db;border-color:#f59f00;box-shadow:0 0 calc(var(--cw) * .14) #ffd43b}
@@ -89,8 +92,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .cell .spot.hint{animation:hintS 1s ease-in-out 3}
 @keyframes hintS{50%{transform:scale(1.12);background:rgba(43,138,62,.3)}}
 /* 數字卡 */
-.card{width:calc(var(--cw) * .58);aspect-ratio:1.5;border-radius:calc(var(--cw) * .07);border:3px solid #2b3a2e;background:#fff;box-shadow:0 4px 0 #2b3a2e;
- font-family:var(--num-font);font-size:calc(var(--cw) * .3);line-height:1;display:grid;place-items:center;padding:0;touch-action:none;transition:transform .2s}
+.card{width:calc(var(--cw) * .4);aspect-ratio:1.3;border-radius:calc(var(--cw) * .06);border:3px solid #2b3a2e;background:#fff;box-shadow:0 4px 0 #2b3a2e;
+ font-family:var(--num-font);font-size:calc(var(--cw) * .25);line-height:1;display:grid;place-items:center;padding:0;touch-action:none;transition:transform .2s}
 .card.sel{transform:translateY(-10px) scale(1.08);box-shadow:0 0 0 4px #fff,0 0 0 8px var(--accent)}
 .card.drag{position:fixed;z-index:50;transform:translate(-50%,-50%) scale(1.1);transition:none;pointer-events:none}
 .card.hint{animation:wig .6s ease-in-out 3}
@@ -106,6 +109,18 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .ans{width:clamp(104px,17vmin,180px);aspect-ratio:1;border-radius:26px;border:4px solid var(--accent);background:#fff;font-family:var(--num-font);font-size:clamp(60px,10vmin,112px);line-height:1;box-shadow:0 6px 0 #1b5e29}
 .ans.good{background:#d3f9d8;border-color:var(--mint)}
 .ans.bad{animation:shake .35s}
+/* ---- 學習提示：號碼和括號 ---- */
+.grid{position:relative}
+.num{font-family:var(--num-font);line-height:1;min-height:calc(var(--cw) * .26);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(var(--cw) * .2)}
+.num.odd{font-size:calc(var(--cw) * .14);color:#868e96}
+.num.even{font-size:calc(var(--cw) * .26);color:#d9480f}
+body.aid-fade .num.odd{opacity:.28}
+body.aid-even .num.odd{visibility:hidden}
+.brace{position:absolute;height:calc(var(--cw) * .12);border:3px solid var(--accent);border-top:none;border-radius:0 0 12px 12px;pointer-events:none;animation:pop .3s ease-out}
+.brace .lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font-weight:900;font-size:calc(var(--cw) * .12 + 8px);color:var(--accent);background:var(--bg);padding:0 8px;border-radius:8px}
+.brace .lab b{font-family:var(--num-font);font-weight:400;font-size:1.45em;color:#d9480f}
+
+.spot .card{width:100%}
 </style>
 </head>
 <body>
@@ -144,6 +159,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <div class="sheet" id="sheet" role="dialog" aria-label="設定">
  <h2>設定</h2>
  <div class="row"><span>難度</span><div class="seg" data-key="level"><button data-val="10">10 以內</button><button data-val="20">20 以內</button><button data-val="40">40 以內</button></div></div>
+ <div class="row"><span>號碼提示</span><div class="seg" data-key="aid"><button data-val="all">全部號碼</button><button data-val="fade">單數變淡</button><button data-val="even">只有雙數</button></div></div>
  <div class="row"><span>多放干擾數字卡</span><div class="seg" data-key="decoy"><button data-val="off">不放</button><button data-val="on">放（如 3、5）</button></div></div>
  <div class="row"><span>停下多久才提示</span><div class="seg" data-key="hintAfter"><button data-val="5">5 秒</button><button data-val="8">8 秒</button><button data-val="0">不提示</button></div></div>
  <div class="row"><span>聲效</span><div class="seg" data-key="sfx"><button data-val="on">開</button><button data-val="off">關</button></div></div>
@@ -377,7 +393,38 @@ function shakeEl(el){ el.classList.remove('bad'); void el.offsetWidth; el.classL
 
 /* 每格的東西都用「單件」的圖示，一個圖示就是一件（不用 🥢、🧦、🧤、👀 這類本身是一對的 emoji） */
 const OBJS = [['🍎','蘋果','個'],['🍓','士多啤梨','粒'],['🐟','魚','條'],['🎈','氣球','個'],['🌸','花','朵'],['🍪','曲奇餅','塊'],['🐞','瓢蟲','隻'],['🏀','籃球','個']];
-const settings = useSettings('rcgs-twocards', { level:'10', decoy:'off', hintAfter:'5', sfx:'on' });
+const settings = useSettings('rcgs-twocards', { level:'10', aid:'all', decoy:'off', hintAfter:'5', sfx:'on' });
+/* ---------- 學習提示：每件的號碼、括號「○ 組，一共 ○」 ----------
+  號碼提示三個層次（設定：aid）：
+   all  全部號碼：1、2、3、4……（單數細而淡，雙數大而顯眼）
+   fade 單數變淡：單數幾乎看不見，只讀雙數
+   even 只有雙數
+  累計的數字寫在每格第二件下面（數到這一件是幾多），不寫在格子中間。 */
+function applyAid(){
+ ['all', 'fade', 'even'].forEach(a => document.body.classList.toggle('aid-' + a, settings.aid === a));
+}
+document.querySelectorAll('.seg[data-key="aid"]').forEach(seg => seg.addEventListener('click', () => setTimeout(applyAid)));
+applyAid();
+function setNum(el, n){
+ el.textContent = n; el.className = 'num ' + (n % 2 ? 'odd' : 'even');
+}
+/* 在已數的格子下面畫括號；分行時每行一個括號，最後一個括號寫「○ 組，一共 ○」 */
+function drawBraces(grid, count, unit){
+ grid.querySelectorAll('.brace').forEach(b => b.remove());
+ if (!count) return;
+ const cells = [...grid.querySelectorAll(':scope > .cell')].slice(0, count);
+ const rows = [];
+ cells.forEach(c => { const r = rows.find(x => Math.abs(x.top - c.offsetTop) < 4); r ? r.cells.push(c) : rows.push({ top:c.offsetTop, cells:[c] }); });
+ rows.forEach((r, i) => {
+   const a = r.cells[0], z = r.cells[r.cells.length - 1];
+   const b = document.createElement('div'); b.className = 'brace';
+   b.style.left = a.offsetLeft + 'px'; b.style.width = (z.offsetLeft + z.offsetWidth - a.offsetLeft) + 'px';
+   b.style.top = (a.offsetTop + a.offsetHeight + 6) + 'px';
+   if (i === rows.length - 1) b.innerHTML = `<span class="lab">${count} 組，一共 <b>${count * 2}</b> ${unit}</span>`;
+   grid.appendChild(b);
+ });
+}
+
 Sfx.setEnabled(() => settings.sfx === 'on');
 const S = { n:0, pre:0, cur:0, obj:null, busy:true, sel:null, drag:null, idle:0, wrongs:0, order:[] };
 Game.rounds = 6;
@@ -389,9 +436,10 @@ function plan(){
 }
 function layout(){
  const n = S.n || 1, cols = Math.min(n, 5), rows = Math.ceil(n / 5), st = $('stage').getBoundingClientRect();
- const byW = (st.width - 20) / (cols + (cols - 1) * .08), byH = (st.height - 10) / (rows / .95 + (rows - 1) * .12);
+ const byW = (st.width - 20) / (cols + (cols - 1) * .08), byH = (st.height - 10 - rows * 20) / (rows / 1.05 + (rows - 1) * .5 + .45);
  document.documentElement.style.setProperty('--cw', Math.max(64, Math.min(byW, byH, n <= 3 ? 250 : 200)) + 'px');
  $('grid').style.setProperty('--cols', cols);
+ requestAnimationFrame(() => drawBraces($('grid'), $('grid').querySelectorAll('.cell.lit').length, S.obj ? S.obj[2] : '個'));
 }
 window.addEventListener('resize', () => { if (S.n) layout(); });
 function makeCard(v, fixed){
@@ -422,7 +470,9 @@ Game.onRound = tok => {
  const g = $('grid'); g.innerHTML = '';
  for (let k = 0; k < n; k++){
    const c = document.createElement('div'); c.className = 'cell'; c.dataset.k = k;
-   c.innerHTML = `<div class="objs"><span>${S.obj[0]}</span><span>${S.obj[0]}</span></div><div class="spot"></div>`;
+   /* 第一件下面是單數號碼（提示），第二件下面是放數字卡的空位 */
+   c.innerHTML = `<div class="col"><span class="obj">${S.obj[0]}</span><span class="num"></span></div><div class="col"><span class="obj">${S.obj[0]}</span><div class="spot"></div></div>`;
+   setNum(c.querySelector('.num'), k * 2 + 1);
    c.addEventListener('click', () => onCellTap(k));
    if (k < pre){ c.classList.add('lit'); c.querySelector('.spot').appendChild(makeCard((k + 1) * 2, true)); }
    g.appendChild(c);
@@ -435,7 +485,7 @@ Game.onRound = tok => {
  }
  const tray = $('tray'); tray.innerHTML = ''; tray.hidden = false;
  shuffle([...new Set(vals)]).forEach(v => tray.appendChild(makeCard(v)));
- $('task').textContent = pre ? `前面已貼好，數到 ${pre * 2}。接著把數字卡貼進格子。` : `每格有兩${S.obj[2]}${S.obj[1]}。由左至右，貼上 2、4、6……`;
+ $('task').textContent = pre ? `前面已貼好：${pre} 組，一共 ${pre * 2}。接著貼數字卡。` : `每格有兩${S.obj[2]}${S.obj[1]}。數到第二${S.obj[2]}是多少？貼上數字卡。`;
  markNow(); layout(); speak(); resetIdle();
 };
 function speak(){
@@ -489,7 +539,7 @@ async function tryPlace(c, k, from){
  if (k !== S.cur){ flyBack(c, from.x, from.y); nudge(S.cur); $('task').textContent = '由左至右，先貼發亮的那一格。'; return; }
  if (v !== want){
    S.wrongs++; flyBack(c, from.x, from.y); nudge(k); Sfx.play('wrong');
-   $('task').textContent = S.cur === 0 ? '第一格有兩件，要貼甚麼數字？' : `前一格是 ${S.cur * 2}，再加兩件是多少？`;
+   $('task').textContent = S.cur === 0 ? '數一數：1、2，第二件是多少？' : `前一格數到 ${S.cur * 2}，接著數：${S.cur * 2 + 1}、？`;
    Voice.say([v, '？再諗諗']);
    return;
  }
@@ -501,10 +551,11 @@ async function tryPlace(c, k, from){
  c.style.transition = 'none'; c.style.transform = `translate(${from.x - r.left - r.width / 2}px,${from.y - r.top - r.height / 2}px)`;
  void c.offsetWidth; c.style.transition = 'transform .3s ease-out'; c.style.transform = '';
  cell.classList.add('lit'); Sfx.play('coin');
+ drawBraces($('grid'), k + 1, S.obj[2]);
  await Voice.say([v]); if (tok !== Game.token) return;
  c.style.transition = '';
  S.cur++;
- if (S.cur < S.n){ S.busy = false; markNow(); $('task').textContent = '對了！貼下一格。'; resetIdle(); return; }
+ if (S.cur < S.n){ S.busy = false; markNow(); $('task').textContent = `對了！${S.cur} 組，一共 ${S.cur * 2}。貼下一格。`; resetIdle(); return; }
  ask();
 }
 async function ask(){
@@ -524,7 +575,7 @@ async function answer(v, b){
  const n = S.n * 2;
  if (v !== n){
    b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); Sfx.play('wrong');
-   $('task').textContent = v === S.n ? `${S.n} 是格子的數目，每格有兩${S.obj[2]}，看看最後一張數字卡。` : '看看最後一格的數字卡。';
+   $('task').textContent = v === S.n ? `${S.n} 是組數。看看括號：一共有多少${S.obj[2]}？` : '看看最後一張數字卡。';
    Voice.say([v, '？再睇睇']); return;
  }
  S.busy = true; b.classList.add('good');
