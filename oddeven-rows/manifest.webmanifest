@@ -1,0 +1,32 @@
+{
+  "name": "兩行排排坐",
+  "short_name": "兩行排排坐",
+  "description": "恩慈數字學習生態圈：每直行放兩粒，看看排得齊整還是多出一粒",
+  "lang": "zh-HK",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e7f5ff",
+  "theme_color": "#1c7ed6",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
