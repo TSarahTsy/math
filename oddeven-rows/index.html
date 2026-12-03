@@ -131,8 +131,8 @@ body.aid-even .num.odd{visibility:hidden}
   <section class="stage" id="stage"><div class="grid" id="grid"></div></section>
   <div style="display:flex;justify-content:center"><button class="add" id="addBtn"><i></i>放一粒</button></div>
   <section class="ask" id="ask" hidden><p class="q" id="q"></p><div class="answers">
-   <button class="ans" data-v="odd">單數<small>多出一粒</small></button>
-   <button class="ans" data-v="even">雙數<small>排得齊整</small></button></div></section>
+   <button class="ans" data-v="even">是雙數<small>排得齊整</small></button>
+   <button class="ans" data-v="odd">不是雙數<small>多出一粒</small></button></div></section>
  </div>
 </div>
 
@@ -140,7 +140,7 @@ body.aid-even .num.odd{visibility:hidden}
  <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
  <div class="emoji">🟠🟠<br>🟠</div>
  <h1>兩行排排坐</h1>
- <p>把圓點一直行一直行地放進「兩行格框」，每直行放兩粒。排完後看看最後一直行：齊整的便是雙數；最後一直行只有一粒、凸了出來的，便是單數。</p>
+ <p>把圓點一直行一直行地放進「兩行格框」，每直行放兩粒。排完後看看：每直行都有兩粒、排得齊整、沒有多出，便是雙數。</p>
  <p class="note" id="voiceNote" hidden></p>
  <button class="big-btn" id="startBtn">開始</button>
 </div>
@@ -157,7 +157,7 @@ body.aid-even .num.odd{visibility:hidden}
  <h2>設定</h2>
  <div class="row"><span>數量</span><div class="seg" data-key="level"><button data-val="10">10 以內</button><button data-val="20">20 以內</button></div></div>
  <div class="row"><span>題目</span><div class="seg" data-key="mode"><button data-val="mix">自己放和看圖都有</button><button data-val="place">自己放</button><button data-val="look">看圖判斷</button></div></div>
- <div class="row"><span>號碼提示</span><div class="seg" data-key="aid"><button data-val="all">全部號碼</button><button data-val="fade">單數變淡</button><button data-val="even">只有雙數</button></div></div>
+ <div class="row"><span>號碼提示</span><div class="seg" data-key="aid"><button data-val="all">全部號碼</button><button data-val="fade">其他號碼變淡</button><button data-val="even">只有雙數</button></div></div>
  <div class="row"><span>聲效</span><div class="seg" data-key="sfx"><button data-val="on">開</button><button data-val="off">關</button></div></div>
  <button class="big-btn" id="applyBtn">套用並重新開始</button>
 </div>
@@ -491,10 +491,10 @@ $('addBtn').onclick = async () => {
  braces(); ask();
 };
 function ask(){
- $('q').innerHTML = `<b>${S.n}</b> 是單數還是雙數？`; $('ask').hidden = false;
+ $('q').innerHTML = `<b>${S.n}</b> 是不是雙數？`; $('ask').hidden = false;
  document.querySelectorAll('.ans').forEach(x => x.classList.remove('good', 'bad'));
  S.busy = false;
- Voice.say(['睇吓最後一行，', S.n, '係單數定雙數？']);
+ Voice.say(['睇吓最後一行，', S.n, '係唔係雙數？']);
 }
 document.querySelectorAll('.ans').forEach(b => b.onclick = async () => {
  Sfx.unlock(); if (S.busy || $('ask').hidden) return;
@@ -509,16 +509,16 @@ document.querySelectorAll('.ans').forEach(b => b.onclick = async () => {
  const full = Math.floor(S.n / 2);
  if (odd){
    const ex = cellAt(S.n - 1); ex.classList.add('extra'); cellAt(S.n).classList.add('hole');
-   $('task').innerHTML = `${full} 直行排得齊整，多出 1 粒，所以 <b>${S.n}</b> 是單數。`;
+   $('task').innerHTML = `${full} 直行排得齊整，多出 1 粒，所以 <b>${S.n}</b> 不是雙數。`;
  } else {
    $('task').innerHTML = `${full} 直行，排得齊整，沒有多出，所以 <b>${S.n}</b> 是雙數。`;
  }
  Game.retried = false;
- await Game.win([S.n, odd ? '係單數' : '係雙數'], 1400);
+ await Game.win([S.n, odd ? '唔係雙數' : '係雙數'], 1400);
 });
-$('listen').onclick = () => { Sfx.unlock(); $('ask').hidden ? Voice.say(['放', S.n, '粒，每行放兩粒']) : Voice.say([S.n, '係單數定雙數？']); };
-Game.onNew = () => { parity = shuffle([true, true, true, true, false, false, false, false]); };
-Game.endText = () => '每直行兩粒：排得齊整的是雙數，多出一粒的是單數。';
+$('listen').onclick = () => { Sfx.unlock(); $('ask').hidden ? Voice.say(['放', S.n, '粒，每行放兩粒']) : Voice.say([S.n, '係唔係雙數？']); };
+Game.onNew = () => { parity = shuffle([true, true, true, false, false, false, false, false]); };
+Game.endText = () => '每直行兩粒：排得齊整、沒有多出的是雙數。';
 
 $('startBtn').onclick = () => { Sfx.unlock(); $('startScreen').hidden = true; Game.start(); };
 $('againBtn').onclick = () => { Sfx.unlock(); $('endScreen').hidden = true; Game.start(); };
