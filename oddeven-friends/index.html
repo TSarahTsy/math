@@ -132,8 +132,8 @@ body.aid-even .num.odd{visibility:hidden}
    <section class="pairs"><div class="grid" id="grid"></div></section>
   </section>
   <section class="ask" id="ask" hidden><p class="q" id="q"></p><div class="answers">
-   <button class="ans" data-v="odd">單數<small>剩下一位</small></button>
-   <button class="ans" data-v="even">雙數<small>全部有朋友</small></button></div></section>
+   <button class="ans" data-v="even">是雙數<small>全部有朋友</small></button>
+   <button class="ans" data-v="odd">不是雙數<small>剩下一位</small></button></div></section>
  </div>
 </div>
 
@@ -141,7 +141,7 @@ body.aid-even .num.odd{visibility:hidden}
  <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
  <div class="emoji">🧒🤝👧</div>
  <h1>手拉手找朋友</h1>
- <p>小朋友要兩個兩個手拉手。每次按兩位小朋友，讓他們拉手成為一對。最後看看：大家都有朋友嗎？全部都有朋友，便是雙數；剩下一位沒有朋友，便是單數。</p>
+ <p>小朋友要兩個兩個手拉手。每次按兩位小朋友，讓他們拉手成為一對。最後看看：大家都有朋友嗎？全部都有朋友、沒有剩下，人數便是雙數。</p>
  <p class="note" id="voiceNote" hidden></p>
  <button class="big-btn" id="startBtn">開始</button>
 </div>
@@ -157,7 +157,7 @@ body.aid-even .num.odd{visibility:hidden}
 <div class="sheet" id="sheet" role="dialog" aria-label="設定">
  <h2>設定</h2>
  <div class="row"><span>小朋友人數</span><div class="seg" data-key="level"><button data-val="10">2–10 位</button><button data-val="20">2–20 位</button></div></div>
- <div class="row"><span>號碼提示</span><div class="seg" data-key="aid"><button data-val="all">全部號碼</button><button data-val="fade">單數變淡</button><button data-val="even">只有雙數</button></div></div>
+ <div class="row"><span>號碼提示</span><div class="seg" data-key="aid"><button data-val="all">全部號碼</button><button data-val="fade">其他號碼變淡</button><button data-val="even">只有雙數</button></div></div>
  <div class="row"><span>停下多久才提示</span><div class="seg" data-key="hintAfter"><button data-val="5">5 秒</button><button data-val="8">8 秒</button><button data-val="0">不提示</button></div></div>
  <div class="row"><span>聲效</span><div class="seg" data-key="sfx"><button data-val="on">開</button><button data-val="off">關</button></div></div>
  <button class="big-btn" id="applyBtn">套用並重新開始</button>
@@ -431,7 +431,7 @@ function drawBraces(grid, count, unit, label){
 
 const S = { n:0, sel:null, placed:0, busy:true, idle:0, last:0 };
 Game.rounds = 8;
-/* 人數：一半回合是單數，一半是雙數（隨機次序） */
+/* 人數：大部分回合是雙數，少數回合剩下一位（隨機次序） */
 let parity = [];
 function pickN(){
  const hi = Number(settings.level), wantOdd = parity[Game.i];
@@ -452,7 +452,7 @@ function braces(){
  const full = [...$('grid').querySelectorAll('.cell.full')];
  bracesFor($('grid'), full, full.length ? `${full.length} 對，一共 <b>${full.length * 2}</b> 位` : '');
 }
-/* 一對一直行：上面是單數號碼，下面是雙數號碼 */
+/* 一對一直行：上面號碼細而淡，下面號碼（雙數）大而顯眼 */
 function buildGrid(){
  const g = $('grid'); g.innerHTML = '';
  for (let c = 0; c < Math.ceil(S.n / 2); c++){
@@ -479,7 +479,7 @@ Game.onRound = tok => {
  sizeUp(); speak(); resetIdle();
 };
 function speak(){
- if (!$('ask').hidden) return Voice.say([S.n, '係單數定雙數？']);
+ if (!$('ask').hidden) return Voice.say([S.n, '係唔係雙數？']);
  Voice.say(['有', S.n, '位小朋友，兩個兩個拉手仔']);
 }
 /* 把小朋友放進下一個位置（上、下、上、下……），並寫上號碼 */
@@ -517,10 +517,10 @@ async function pick(b){
    await Voice.say(['全部都有朋友']); if (tok !== Game.token) return;
  }
  $('yard').hidden = true; sizeUp();
- $('q').innerHTML = `<b>${S.n}</b> 是單數還是雙數？`; $('ask').hidden = false;
+ $('q').innerHTML = `<b>${S.n}</b> 是不是雙數？`; $('ask').hidden = false;
  document.querySelectorAll('.ans').forEach(x => x.classList.remove('good', 'bad'));
  S.busy = false;
- Voice.say([S.n, '係單數定雙數？']);
+ Voice.say([S.n, '係唔係雙數？']);
 }
 document.querySelectorAll('.ans').forEach(b => b.onclick = async () => {
  Sfx.unlock(); if (S.busy || $('ask').hidden) return;
@@ -533,13 +533,13 @@ document.querySelectorAll('.ans').forEach(b => b.onclick = async () => {
  }
  S.busy = true; b.classList.add('good');
  const pairs = Math.floor(S.n / 2);
- $('task').innerHTML = odd ? `${pairs} 對，剩下 1 位，所以 <b>${S.n}</b> 是單數。` : `剛好 ${pairs} 對，沒有剩下，所以 <b>${S.n}</b> 是雙數。`;
+ $('task').innerHTML = odd ? `${pairs} 對，剩下 1 位，所以 <b>${S.n}</b> 不是雙數。` : `剛好 ${pairs} 對，沒有剩下，所以 <b>${S.n}</b> 是雙數。`;
  Game.retried = false;
- await Game.win([S.n, odd ? '係單數' : '係雙數'], 1300);
+ await Game.win([S.n, odd ? '唔係雙數' : '係雙數'], 1300);
 });
 $('listen').onclick = () => { Sfx.unlock(); speak(); };
-Game.onNew = () => { parity = shuffle([true, true, true, true, false, false, false, false]); };
-Game.endText = () => '可以剛好兩個兩個拉手的是雙數；剩下一個的是單數。';
+Game.onNew = () => { parity = shuffle([true, true, true, false, false, false, false, false]); };
+Game.endText = () => '全部小朋友都可以兩個兩個拉手、沒有剩下，人數便是雙數。';
 
 $('startBtn').onclick = () => { Sfx.unlock(); $('startScreen').hidden = true; Game.start(); };
 $('againBtn').onclick = () => { Sfx.unlock(); $('endScreen').hidden = true; Game.start(); };
