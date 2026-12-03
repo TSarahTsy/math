@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .line{display:flex;justify-content:center;gap:calc(var(--sw) * .12)}
 .stone{width:var(--sw);aspect-ratio:1;border-radius:46% 54% 50% 50%;border:3px solid #868e96;background:#dee2e6;font-family:var(--num-font);font-size:calc(var(--sw) * .48);line-height:1;display:grid;place-items:center;padding:0;color:#343a40;transition:background .3s,transform .2s}
 .stone.even{background:#4dabf7;border-color:#1864ab;color:#fff}
-.stone.odd{background:#ffa94d;border-color:#d9480f;color:#fff}
+.stone.no{opacity:.45}
 .stone.bad{animation:shake .35s}
 .stone.hint{animation:hintS 1s ease-in-out 3}
 @keyframes hintS{50%{transform:translateY(-12%) scale(1.12);box-shadow:0 0 0 5px #fff}}
@@ -98,10 +98,19 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .ask[hidden]{display:none}
 .answers{display:flex;gap:clamp(18px,4vw,50px)}
 .ans{min-width:clamp(140px,22vmin,220px);padding:16px 24px;border-radius:26px;border:4px solid var(--accent);background:#fff;font-size:clamp(30px,5.4vmin,52px);font-weight:900;line-height:1.1;box-shadow:0 6px 0 #1b5e29}
-.ans[data-v="even"]{border-color:#1c7ed6;box-shadow:0 6px 0 #1864ab}
-.ans[data-v="odd"]{border-color:#f76707;box-shadow:0 6px 0 #d9480f}
+.ans[data-v="yes"]{border-color:#1c7ed6;box-shadow:0 6px 0 #1864ab}
+.ans[data-v="no"]{border-color:#f76707;box-shadow:0 6px 0 #d9480f}
 .ans.good{background:#d3f9d8}
 .ans.bad{animation:shake .35s}
+.bank{position:absolute;top:calc(var(--sw) * .1);font-size:calc(var(--sw) * .8);line-height:1}
+.bank.l{left:4px}.bank.r{right:4px}
+.check{display:flex;align-items:center;gap:14px;min-height:64px;font-size:clamp(18px,2.8vmin,28px);font-weight:900}
+.check .cn{font-family:var(--num-font);font-weight:400;font-size:1.6em}
+.dots{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;gap:4px}
+.dots i{width:22px;height:22px;border-radius:50%;background:#ff922b;display:block;animation:pop .25s ease-out both}
+.dots i.x{background:transparent;animation:none}
+.dots i.left{box-shadow:0 0 0 4px #ffd43b}
+.check .ok{color:#1864ab}.check .bad{color:#d9480f}
 </style>
 </head>
 <body>
@@ -115,12 +124,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   <p class="task" id="task"></p>
   <div class="tools"><button class="tool" id="listen">🔊 再聽一次</button></div>
   <section class="pond">
-   <div class="river" id="river"><span class="frog" id="frog">🐸</span><div class="line" id="line"></div></div>
-   <div class="legend" id="legend"><span><i style="background:#4dabf7"></i>雙數</span><span><i style="background:#ffa94d"></i>單數</span></div>
-   <div class="seq" id="seq"></div>
+   <div class="river" id="river"><span class="bank l">🌿</span><span class="bank r">🏁</span><span class="frog" id="frog">🐸</span><div class="line" id="line"></div></div>
+   <div class="legend" id="legend"><span><i style="background:#4dabf7"></i>雙數</span></div>
+   <div class="check" id="check"></div>
   </section>
   <section class="ask" id="ask" hidden><div class="answers">
-   <button class="ans" data-v="odd">單數</button><button class="ans" data-v="even">雙數</button></div></section>
+   <button class="ans" data-v="yes">是雙數</button><button class="ans" data-v="no">不是雙數</button></div></section>
  </div>
 </div>
 
@@ -128,7 +137,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
  <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
  <div class="emoji">🐸</div>
  <h1>數線跳跳</h1>
- <p>青蛙每次跳兩格。先由 0 開始跳，踩到的石頭都是雙數；再由 1 開始跳，踩到的石頭都是單數。最後看看數線，說出每個數是單數還是雙數。</p>
+ <p>青蛙要過河，但牠只可以踩在雙數石頭上。每按一塊石頭，便把那麼多粒每兩粒一組並排：剛好排完、沒有剩下，才是雙數，青蛙才可以跳上去。</p>
  <p class="note" id="voiceNote" hidden></p>
  <button class="big-btn" id="startBtn">開始</button>
 </div>
@@ -143,7 +152,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 <div class="sheet" id="sheet" role="dialog" aria-label="設定">
  <h2>設定</h2>
- <div class="row"><span>數線</span><div class="seg" data-key="level"><button data-val="10">0 至 10</button><button data-val="20">0 至 20</button></div></div>
+ <div class="row"><span>石頭</span><div class="seg" data-key="level"><button data-val="10">1 至 10</button><button data-val="20">1 至 20</button></div></div>
+ <div class="row"><span>跳對了也顯示排列</span><div class="seg" data-key="dots"><button data-val="on">顯示</button><button data-val="off">不顯示</button></div></div>
  <div class="row"><span>問答時保留顏色</span><div class="seg" data-key="colors"><button data-val="on">保留</button><button data-val="off">不保留</button></div></div>
  <div class="row"><span>聲效</span><div class="seg" data-key="sfx"><button data-val="on">開</button><button data-val="off">關</button></div></div>
  <button class="big-btn" id="applyBtn">套用並重新開始</button>
@@ -374,103 +384,122 @@ const Game = {
 };
 function shakeEl(el){ el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); }
 
-const settings = useSettings('rcgs-oe-hop', { level:'10', colors:'on', sfx:'on' });
+const settings = useSettings('rcgs-oe-hop2', { level:'10', dots:'on', colors:'on', sfx:'on' });
 Sfx.setEnabled(() => settings.sfx === 'on');
-const S = { max:10, pos:0, step:0, busy:true, marks:{}, q:0, asked:[], idle:0, phase:'' };
-Game.rounds = 8;   /* 第 1 回合跳雙數，第 2 回合跳單數，之後 6 題問答 */
+const S = { max:10, pos:0, busy:true, marks:{}, q:0, asked:[], idle:0, phase:'' };
+Game.rounds = 8;   /* 第 1、2 回合：青蛙踩雙數石頭過河；之後 6 題「是不是雙數」 */
 const stone = n => $('line').querySelector(`.stone[data-n="${n}"]`);
+function tw(n){ let h = ''; for (let k = 0; k < Math.ceil(n / 2); k++) h += '<i></i>' + (k * 2 + 1 < n ? '<i></i>' : '<i class="x"></i>'); return h; }
+/* 用「每兩粒一組並排」核對 */
+function showCheck(n){
+ const even = n % 2 === 0;
+ $('check').innerHTML = `<span class="cn">${n}</span><span class="dots">${tw(n)}</span><span class="${even ? 'ok' : 'bad'}">${even ? '剛好排完，是雙數' : '剩下一粒，不是雙數'}</span>`;
+ const ds = [...$('check').querySelectorAll('.dots i:not(.x)')];
+ ds.forEach((d, k) => d.style.animationDelay = k * 40 + 'ms');
+ if (!even) ds[ds.length - 1].classList.add('left');
+}
 function sizeUp(){
  const W = $('river').parentElement.getBoundingClientRect().width;
- const sw = Math.max(26, Math.min((W - 40) / ((S.max + 1) * 1.12), 90));
+ const sw = Math.max(26, Math.min((W - 40) / ((S.max + 2) * 1.12), 90));
  document.documentElement.style.setProperty('--sw', sw + 'px');
  requestAnimationFrame(() => placeFrog(S.pos, false));
 }
 window.addEventListener('resize', () => { if (S.max) sizeUp(); });
 function buildLine(colored){
  const l = $('line'); l.innerHTML = '';
- for (let n = 0; n <= S.max; n++){
+ for (let n = 1; n <= S.max; n++){
    const b = document.createElement('button'); b.className = 'stone'; b.dataset.n = n; b.textContent = n;
-   if (colored && S.marks[n]) b.classList.add(S.marks[n]);
+   if (colored && S.marks[n]) b.classList.add('even');
    b.onclick = () => { Sfx.unlock(); tapStone(n, b); };
    l.appendChild(b);
  }
 }
+/* 位置 0 代表左岸（起點），max + 1 代表右岸 */
 function placeFrog(n, hop){
- const st = stone(n), f = $('frog'); if (!st) return;
- const r = $('river').getBoundingClientRect(), s = st.getBoundingClientRect();
- f.style.left = (s.left - r.left + s.width / 2) + 'px';
+ const f = $('frog'), r = $('river').getBoundingClientRect();
+ let x;
+ if (n === 0) x = r.width * 0 + 4 + parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sw')) * .4;
+ else if (n > S.max) x = r.width - 4 - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sw')) * .4;
+ else { const s = stone(n).getBoundingClientRect(); x = s.left - r.left + s.width / 2; }
+ f.style.left = x + 'px';
  if (hop){ f.classList.remove('jump'); void f.offsetWidth; f.classList.add('jump'); }
 }
+const nextEven = () => S.pos % 2 ? S.pos + 1 : S.pos + 2;
 function resetIdle(){
  clearTimeout(S.idle); if (S.busy || S.phase !== 'hop') return;
- S.idle = setTimeout(() => { const s = stone(S.pos + 2); if (s){ s.classList.remove('hint'); void s.offsetWidth; s.classList.add('hint'); } resetIdle(); }, 6000);
+ S.idle = setTimeout(() => { const s = stone(nextEven()); if (s){ s.classList.remove('hint'); void s.offsetWidth; s.classList.add('hint'); } resetIdle(); }, 8000);
 }
 Game.onRound = tok => {
- S.max = Number(settings.level); S.busy = false; $('ask').hidden = true;
+ S.max = Number(settings.level); S.busy = false; $('ask').hidden = true; $('check').innerHTML = '';
  if (Game.i < 2){
-   /* 跳跳：第一回合由 0 開始（雙數），第二回合由 1 開始（單數） */
-   S.phase = 'hop'; S.start = Game.i; S.pos = S.start; S.kind = Game.i === 0 ? 'even' : 'odd';
-   buildLine(true); $('frog').hidden = false; sizeUp();
-   stone(S.pos).classList.add(S.kind); S.marks[S.pos] = S.kind;
-   S.seq = [S.pos]; drawSeq();
-   $('task').innerHTML = `青蛙在 <b>${S.pos}</b>，每次跳兩格。按牠下一步會跳到的石頭。`;
-   Voice.say(['青蛙每次跳兩格，由', S.pos, '開始']);
+   S.phase = 'hop'; S.pos = 0; S.marks = {};
+   buildLine(true); $('frog').hidden = false; $('legend').style.visibility = 'visible'; sizeUp();
+   $('task').innerHTML = '青蛙只可以踩<b style="color:#1864ab">雙數</b>石頭。按牠可以跳上去的石頭。';
+   Voice.say(['青蛙只可以踩雙數石頭，㩒佢可以跳上去嘅石頭']);
    resetIdle();
  } else {
-   /* 問答：隨機一個數 */
    S.phase = 'ask';
    let n; do { n = rand(1, S.max); } while (S.asked.includes(n) && S.asked.length < S.max);
    S.asked.push(n); S.q = n;
    buildLine(settings.colors === 'on'); $('frog').hidden = true; sizeUp();
    $('legend').style.visibility = settings.colors === 'on' ? 'visible' : 'hidden';
-   stone(n).classList.add('ask'); $('seq').innerHTML = '';
-   $('task').innerHTML = `<b>${n}</b> 是單數還是雙數？`;
+   stone(n).classList.add('ask');
+   $('task').innerHTML = `<b>${n}</b> 是不是雙數？`;
    $('ask').hidden = false; document.querySelectorAll('.ans').forEach(x => x.classList.remove('good', 'bad'));
-   Voice.say([n, '係單數定雙數？']);
+   Voice.say([n, '係唔係雙數？']);
  }
 };
-function drawSeq(){
- $('seq').innerHTML = S.seq.map(n => `<span class="${n % 2 ? 'o' : 'e'}">${n}</span>`).join('、');
-}
 async function tapStone(n, el){
  if (S.phase !== 'hop' || S.busy){ if (S.phase === 'ask') Voice.say([n]); return; }
  resetIdle();
- const next = S.pos + 2;
- if (n !== next){
+ if (n <= S.pos){ $('task').innerHTML = '青蛙要向前跳。'; return; }
+ if (n % 2){
+   el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad', 'no'); Sfx.play('wrong');
+   showCheck(n);
+   $('task').innerHTML = `${n} 粒每兩粒一組，剩下一粒。${n} 不是雙數，青蛙不可以踩。`;
+   Voice.say([n, '剩低一粒，唔係雙數']);
+   return;
+ }
+ if (n !== nextEven()){
    el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); Sfx.play('wrong');
-   $('task').innerHTML = n === S.pos + 1 ? '青蛙每次跳<b>兩</b>格，不是一格。' : `由 <b>${S.pos}</b> 跳兩格，會到哪裏？`;
+   $('task').innerHTML = '太遠了！先跳到最近的雙數石頭。'; Voice.say(['太遠喇，跳去最近嘅雙數石頭']);
    return;
  }
  S.busy = true; const tok = Game.token;
  S.pos = n; placeFrog(n, true); Sfx.play('tap');
- el.classList.add(S.kind); S.marks[n] = S.kind; S.seq.push(n); drawSeq();
- await Voice.say([n]); if (tok !== Game.token) return;
- if (S.pos + 2 <= S.max){ S.busy = false; $('task').innerHTML = `跳到 <b>${n}</b>！再跳兩格。`; resetIdle(); return; }
- const word = S.kind === 'even' ? '雙數' : '單數';
- $('task').innerHTML = `由 ${S.start} 開始兩格兩格地跳，踩到的都是<b style="color:${S.kind === 'even' ? '#1864ab' : '#d9480f'}">${word}</b>。`;
- Sfx.play('ding');
- await Voice.say(S.seq.concat(['都係' + word])); if (tok !== Game.token) return;
+ el.classList.add('even'); S.marks[n] = true;
+ if (settings.dots === 'on') showCheck(n); else $('check').innerHTML = '';
+ $('task').innerHTML = `<b>${n}</b> 是雙數，青蛙跳上去了！`;
+ await Voice.say(settings.dots === 'on' ? [n, '啱啱好排完，係雙數'] : [n, '係雙數']); if (tok !== Game.token) return;
+ if (nextEven() <= S.max){ S.busy = false; resetIdle(); return; }
+ await wait(300); if (tok !== Game.token) return;
+ S.pos = S.max + 1; placeFrog(S.pos, true); Sfx.play('ding');
+ const evens = Object.keys(S.marks).map(Number).sort((a, b) => a - b);
+ $('task').innerHTML = `過河了！青蛙踩過的雙數：${evens.join('、')}。`;
+ $('check').innerHTML = '';
+ await Voice.say(['過咗河喇！青蛙踩過嘅雙數係'].concat(evens)); if (tok !== Game.token) return;
  Game.retried = false;
  await Game.win(null, 900);
 }
 document.querySelectorAll('.ans').forEach(b => b.onclick = async () => {
  Sfx.unlock(); if (S.phase !== 'ask' || S.busy) return;
- const odd = S.q % 2 === 1, pickOdd = b.dataset.v === 'odd';
- if (odd !== pickOdd){
+ const even = S.q % 2 === 0, yes = b.dataset.v === 'yes';
+ showCheck(S.q);
+ if (even !== yes){
    b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); Sfx.play('wrong');
-   $('task').innerHTML = odd ? `由 1 開始跳：1、3、5……會踩到 <b>${S.q}</b> 嗎？` : `由 0 開始跳：0、2、4……會踩到 <b>${S.q}</b> 嗎？`;
-   Voice.say([odd ? '由一開始跳，會唔會踩到' : '由零開始跳，會唔會踩到', S.q]);
+   $('task').innerHTML = `把 <b>${S.q}</b> 粒每兩粒一組並排，看看有沒有剩下。`;
+   Voice.say(['每兩粒一組，睇吓有冇剩']);
    return;
  }
  S.busy = true; b.classList.add('good');
- stone(S.q).classList.add(odd ? 'odd' : 'even');
- $('task').innerHTML = `<b>${S.q}</b> 是${odd ? '單數' : '雙數'}！`;
+ if (even) stone(S.q).classList.add('even');
+ $('task').innerHTML = even ? `<b>${S.q}</b> 是雙數！` : `<b>${S.q}</b> 不是雙數。`;
  Game.retried = false;
- await Game.win([S.q, odd ? '係單數' : '係雙數'], 900);
+ await Game.win([S.q, even ? '係雙數' : '唔係雙數'], 1100);
 });
-$('listen').onclick = () => { Sfx.unlock(); S.phase === 'ask' ? Voice.say([S.q, '係單數定雙數？']) : Voice.say(['青蛙每次跳兩格，佢喺', S.pos]); };
+$('listen').onclick = () => { Sfx.unlock(); S.phase === 'ask' ? Voice.say([S.q, '係唔係雙數？']) : Voice.say(['青蛙只可以踩雙數石頭']); };
 Game.onNew = () => { S.marks = {}; S.asked = []; };
-Game.endText = () => '由 0 開始兩格兩格地跳，踩到的是雙數；由 1 開始跳，踩到的是單數。單數和雙數一個隔一個。';
+Game.endText = () => '每兩個一組，剛好分完、沒有剩下的，便是雙數。';
 
 $('startBtn').onclick = () => { Sfx.unlock(); $('startScreen').hidden = true; Game.start(); };
 $('againBtn').onclick = () => { Sfx.unlock(); $('endScreen').hidden = true; Game.start(); };
