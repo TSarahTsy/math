@@ -133,6 +133,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 4
 <button type="button" data-filter="life" aria-pressed="false">生活應用</button>
 <button type="button" data-filter="back" aria-pressed="false">倒數</button>
 <button type="button" data-filter="two" aria-pressed="false">兩個一數</button>
+<button type="button" data-filter="oddeven" aria-pressed="false">單數雙數</button>
 <button type="button" data-filter="21-30" aria-pressed="false">21–30</button>
 <button type="button" data-filter="31-40" aria-pressed="false">31–40</button>
 <button type="button" data-filter="0-40" aria-pressed="false">0–40</button>
@@ -238,7 +239,7 @@ const GAMES = [
   icon: "📏", title: "量一量", desc: "用尺量東西的長度，讀出厘米數。",
   accent: "#1098ad", tint: "#e3fafc" },
 
-{ href: "post-1-40/",             range: "1–40",  group: ["life", "21-30", "31-40"],
+{ href: "post-1-40/",             range: "1–40",  group: ["life", "oddeven", "21-30", "31-40"],
   icon: "📮", title: "郵差派信", desc: "按門牌送信，認識單數和雙數。",
   accent: "#2b8a3e", tint: "#e6f6e9" },
 
@@ -281,6 +282,19 @@ const GAMES = [
 
 { href: "twocards-1-40/",         range: "2、4、6", group: ["two"],
    icon: "🔢", title: "數字卡排排坐", desc: "每格有兩件東西，按次序貼上 2、4、6、8，再說出總數。",
+   accent: "#2b8a3e", tint: "#e6f6e9" },
+
+/* ---------- 單數雙數 ---------- */
+{ href: "oddeven-friends/",       range: "單・雙", group: ["oddeven"],
+   icon: "🤝", title: "手拉手找朋友", desc: "兩個兩個手拉手：全部有朋友是雙數，剩下一位是單數。",
+   accent: "#d6336c", tint: "#ffe3ec" },
+
+{ href: "oddeven-rows/",          range: "單・雙", group: ["oddeven"],
+   icon: "🟠", title: "兩行排排坐", desc: "每直行放兩粒：排得齊整是雙數，多出一粒是單數。",
+   accent: "#1c7ed6", tint: "#e7f5ff" },
+
+{ href: "oddeven-hop/",           range: "單・雙", group: ["oddeven"],
+   icon: "🐸", title: "數線跳跳", desc: "青蛙兩格兩格地跳，找出數線上的單數和雙數。",
    accent: "#2b8a3e", tint: "#e6f6e9" },
 
 /* ---------- 倒數 20–1 ---------- */
